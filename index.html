@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El teatro de las tres sombras</title>
+<meta name="description" content="Un puzle en tres dimensiones: cuelga cubos en el aire para que sus tres sombras formen tres dibujos a la vez, con los menos cubos posibles.">
+<meta name="theme-color" content="#ff4d5e">
+<meta property="og:title" content="El teatro de las tres sombras">
+<meta property="og:description" content="Una sola figura de cubos y tres dibujos a la vez. ¿Sabrás colgarla?">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://spyder-cripto.github.io/teatro-de-sombras/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%232b1b4d%22%20d%3D%22M0%200h16v16H0z%22%2F%3E%3Cpath%20fill%3D%22%23fff6dc%22%20d%3D%22M1%201h14v14H1z%22%2F%3E%3Cpath%20fill%3D%22%23ff4d5e%22%20d%3D%22M2%202h2v1h1v1H4v1H2z%22%2F%3E%3Cpath%20fill%3D%22%233f74ff%22%20d%3D%22M12%202h2v3h-3V3h1z%22%2F%3E%3Cpath%20fill%3D%22%2335c759%22%20d%3D%22M6%2013h4v1H6z%22%2F%3E%3Cpath%20fill%3D%22%23ffe08a%22%20d%3D%22M6%205h4v1h1v1H5V6h1z%22%2F%3E%3Cpath%20fill%3D%22%23ff8f1f%22%20d%3D%22M5%207h3v4H6v-1H5z%22%2F%3E%3Cpath%20fill%3D%22%23c9600a%22%20d%3D%22M8%207h3v3h-1v1H8z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Press+Start+2P&display=swap">
+<style>
+:root{--t:#2b1b4d;--rosa:#ff4d8d;--amar:#ffd21a;--verde:#35c759;--azul:#3f74ff;--cian:#18bfd0;--nar:#ff8f1f;--mor:#a855f7;--papel:#fff6dc}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Nunito','Trebuchet MS',sans-serif;font-weight:600;color:var(--t);font-variant-ligatures:none;min-height:100vh;padding:14px 12px 40px;
+  background:linear-gradient(transparent 0 calc(100% - 3px),rgba(255,255,255,.34) 0) 0 0/100% 48px,linear-gradient(160deg,#ff8fb8 0,#ffb56b 26%,#ffe66b 48%,#7fe6b4 72%,#7fc8ff 100%) fixed}
+button{font:inherit;font-weight:900;font-variant-ligatures:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+[hidden]{display:none!important}
+header,main{width:min(100%,760px);margin:0 auto}
+.fino{font-size:13px;color:#5b4b80}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+h1{font:400 clamp(12px,3.7vw,26px)/1.3 'Press Start 2P',monospace;display:flex;flex-wrap:wrap;gap:.1em .75em}
+h1 span{display:inline-flex}
+h1 b{font-weight:400;-webkit-text-stroke:.34em var(--t);paint-order:stroke fill}
+.utiles{display:flex;gap:10px;flex:none}
+.px{position:relative;background:var(--f,#fff);margin:3px;box-shadow:0 -3px var(--t),0 3px var(--t),-3px 0 var(--t),3px 0 var(--t);padding:10px 12px}
+.px:not(:disabled):active{transform:translateY(2px)}
+.px.chico{width:38px;height:38px;padding:0;display:grid;place-items:center}
+.ico{width:22px;height:22px;image-rendering:pixelated;display:block}
+.marco{margin:4px;box-shadow:0 -4px var(--t),0 4px var(--t),-4px 0 var(--t),4px 0 var(--t);background:#ffe3ea;overflow:hidden}
+#escena{display:block;width:100%;image-rendering:pixelated;cursor:pointer;touch-action:manipulation}
+.tarjeta{background:#fff;margin:14px 4px 0;padding:12px;box-shadow:0 -4px var(--t),0 4px var(--t),-4px 0 var(--t),4px 0 var(--t)}
+.rotulo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:10px}
+.rotulo h2{font-size:18px;font-weight:900;line-height:1.2}
+.rotulo p{margin-left:auto;font-weight:900;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.obra{display:flex;gap:10px;align-items:stretch;justify-content:center;user-select:none;-webkit-user-select:none}
+.pisos{display:flex;flex-direction:column;gap:4px;width:74px;flex:none}
+.pisos button{flex:1;min-height:34px;padding:2px 6px;background:var(--c);display:flex;align-items:center;justify-content:space-between;font-size:15px;line-height:1.05;border:3px solid transparent}
+.pisos button.act{border-color:var(--t);background:var(--k)}
+.pisos small{font-size:12px;font-weight:900;font-variant-numeric:tabular-nums}
+.plano{--l:44px;display:grid;grid-template-columns:20px repeat(var(--n),var(--l));grid-template-rows:20px repeat(var(--n),var(--l));gap:3px;touch-action:manipulation}
+.plano i{display:block;background:repeating-linear-gradient(135deg,#ece6f6 0 3px,#faf7ff 3px 6px)}
+.plano i.f{background:var(--p);border:2px dashed var(--v)}
+.plano i.s{background:var(--v);border:0}
+.plano button{position:relative;padding:0;background:var(--p);box-shadow:inset 0 0 0 2px var(--v)}
+.plano button.s{background:var(--v)}
+.plano button.no{background:repeating-linear-gradient(135deg,#e6def2 0 4px,#f7f3ff 4px 9px);box-shadow:none;cursor:not-allowed}
+.plano button.c::before{content:"";position:absolute;inset:13%;background:var(--k);border:3px solid var(--t);box-shadow:inset 4px 4px 0 var(--kc),inset -4px -4px 0 var(--ko)}
+.plano button.mira{outline:4px solid var(--t);outline-offset:-1px;z-index:2}
+.plano button:focus-visible{outline:3px solid var(--azul);outline-offset:1px;z-index:3}
+@media (hover:hover){.plano button:not(.no):hover{outline:3px solid var(--t);outline-offset:-1px;z-index:2}}
+.msg{min-height:2.7em;margin:6px 0 6px;font-size:16px;line-height:1.35;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.chicos{display:flex;gap:4px;margin-top:4px}
+.chicos button{flex:1 1 0;min-width:0;min-height:52px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;line-height:1.1;font-weight:800;background:#f4f0ff}
+.chicos button:nth-child(2){background:#ffeef4}.chicos button:nth-child(3){background:#e3f5ff}.chicos button:nth-child(4){background:#fff6cf}
+.chicos button.on{background:var(--amar)}
+.gana{text-align:center;padding:4px 0 2px}
+.gana h3{font:400 clamp(15px,4.6vw,22px)/1.4 'Press Start 2P',monospace;color:#c2185b}
+.gana p{font-size:17px;font-weight:800;margin:6px 0;line-height:1.35}
+.gana .estrellas{font-size:38px;line-height:1;letter-spacing:4px;color:#ffb300;-webkit-text-stroke:2px var(--t);paint-order:stroke fill}
+.gana .estrellas i{font-style:normal;color:#e6def2}
+.gana .bot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.gana .bot button:first-child{--f:#ffd21a}
+.est{color:#c97a00}
+#niveles h3{font-size:15px;font-weight:900;margin-bottom:6px}
+.grupos{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.grupo{background:var(--c);padding:10px}
+.grupo div{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.grupo button{position:relative;height:40px;background:#fff;font-size:16px;font-weight:900;padding:0}
+.grupo button.act{outline:3px solid var(--t);outline-offset:-3px}
+.grupo button.ok{background:var(--k)}
+.grupo button::after{content:attr(data-e);position:absolute;left:0;right:0;bottom:1px;font-size:9px;letter-spacing:1px;line-height:1}
+.grupo button.ok{padding-bottom:9px}
+.grupo.ancho{grid-column:1/-1}.grupo.ancho div{grid-template-columns:repeat(12,1fr)}
+.extra{display:flex;gap:10px;margin-top:14px}
+.extra button{flex:1;min-height:50px;line-height:1.15}
+#bDia{--f:#ffb3d1}#bAzar{--f:#c9b8ff}
+dialog{margin:auto;border:4px solid var(--t);padding:18px;width:min(94vw,520px);color:var(--t);background:#fff;max-height:92vh}
+dialog::backdrop{background:rgba(43,27,77,.45)}
+dialog h2:focus{outline:none}
+dialog h2{font-size:22px;font-weight:900;margin-bottom:8px}
+dialog ol{padding-left:22px;display:grid;gap:8px;line-height:1.4}
+dialog p{margin-top:10px;line-height:1.4}
+dialog form{text-align:center;margin-top:14px}
+dialog .px{--f:#ffd21a;padding:10px 22px}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px}
+.leyenda span{padding:2px 9px;font-weight:900;border:2px solid var(--t)}
+.papel{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
+@media (max-width:560px){body{padding:10px 8px 30px}.tarjeta{padding:8px;margin-top:12px}.rotulo{margin-bottom:6px}.msg{font-size:15px}header{margin-bottom:8px}.grupos{grid-template-columns:1fr;gap:10px}.grupo.ancho div{grid-template-columns:repeat(6,1fr)}.obra{gap:8px}.pisos{width:62px}.utiles{gap:6px}.rotulo h2{font-size:16px}.rotulo p{font-size:14px}}
+
+@media (min-width:900px){header,main{width:min(100%,1120px)}.arriba{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:14px;align-items:start}.arriba .tarjeta{margin-top:4px}.grupos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:899px) and (orientation:landscape){.arriba{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.arriba .tarjeta{margin-top:4px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo" aria-label="El teatro de las tres sombras"></h1>
+  <div class="utiles">
+    <button id="bSon" class="px chico"></button>
+    <button id="bAyuda" class="px chico" aria-label="Cómo se juega" title="Cómo se juega"></button>
+  </div>
+</header>
+<main>
+  <div class="arriba">
+    <div class="marco"><canvas id="escena" role="img" aria-label="Escenario con los cubos colgados y sus tres sombras: una en cada pared y otra en el suelo"></canvas></div>
+    <section class="tarjeta" id="juego" aria-label="La función">
+      <div class="rotulo"><h2 id="nombre"></h2><p id="cuenta"></p></div>
+      <div id="mandos">
+        <div class="obra">
+          <div class="pisos" id="pisos" role="group" aria-label="Pisos"></div>
+          <div class="plano" id="plano" role="group" aria-label="Plano del piso, visto desde arriba"></div>
+        </div>
+        <p id="msg" class="msg" aria-live="polite"></p>
+        <div class="chicos"><button id="bDes"></button><button id="bVac"></button><button id="bOjo"></button><button id="bPista"></button></div>
+      </div>
+      <div id="gana" class="gana" hidden></div>
+    </section>
+  </div>
+  <section class="tarjeta" id="niveles" aria-label="Funciones"></section>
+</main>
+<dialog id="ayuda">
+  <h2 tabindex="-1" autofocus>Cómo se juega</h2>
+  <ol>
+    <li><b>Cuelga cubos en el aire.</b> Cada cubo da tres sombras a la vez: una en la pared derecha, otra en la izquierda y otra en el suelo.</li>
+    <li><b>Forma los tres dibujos.</b> Hay que cubrir todas las casillas de color, sin manchar ninguna otra.</li>
+    <li><b>Gasta pocos cubos.</b> Lo mejor es que cada cubo dé tres sombras nuevas.</li>
+  </ol>
+  <p><b>El plano</b> es el piso elegido visto desde arriba. La fila de cuadritos de encima es lo que ese piso pinta en la pared derecha; la columna de la izquierda, lo que pinta en la pared izquierda. El color de cada casilla es el dibujo del suelo.</p>
+  <p>Un color pálido es una sombra que falta; uno fuerte, una que ya está. En las casillas rayadas no cabe un cubo: mancharía algún dibujo.</p>
+  <p><b class="est">★★★</b> con los cubos justos y sin pistas, <b class="est">★★</b> si te sobran uno o dos (uno en el escenario pequeño), <b class="est">★</b> con cualquier otra figura que dé las tres sombras.</p>
+  <p>También puedes tocar el escenario: un cubo te lleva a su piso y la plancha de color sirve para colgar y descolgar. Con teclado: flechas, espacio y AvPág o RePág para cambiar de piso.</p>
+  <p class="fino">La idea de una figura con tres sombras distintas la hizo famosa la cubierta de «Gödel, Escher, Bach», de Douglas Hofstadter.</p>
+  <form method="dialog"><button class="px">Entendido</button></form>
+</dialog>
+<script>
+/* Las figuras que se proyectan. Un punto es hueco; una letra, un color de PINTURA. Todas llenan su cuadro: ninguna fila ni columna vacía. */
+const FIGURAS = {
+  3: {
+    ele: ['La ele', 'A../A../AAA'], cruz: ['La cruz', '.R./RRR/.R.'], aro: ['El aro', 'VVV/V.V/VVV'], equis: ['La equis', 'M.M/.M./M.M'], te: ['La te', 'NNN/.N./.N.'], hache: ['La hache', 'C.C/CCC/C.C'],
+    escalera: ['La escalera', 'B../BB./BBB'], casita: ['La casita', '.R./RRR/Y.Y'], uve: ['La uve', 'V.V/V.V/.V.'], ese: ['La ese', '.AA/.A./AA.'], copa: ['La copa', 'M.M/MMM/.M.'], ce: ['La ce', 'NNN/N../NNN']
+  },
+  4: {
+    silla: ['La silla', 'B.../B.../BBBB/B..B'], casa: ['La casa', '.RR./RRRR/YYYY/Y.YY'], perro: ['El perro', '..BB/B.BB/BBB./B.B.'], arbol: ['El árbol', '.VV./VVVV/VVVV/.BB.'], seta: ['La seta', '.RR./RRRR/.KK./.KK.'], escalera: ['La escalera', 'C.../CC../CCC./CCCC'],
+    puente: ['El puente', 'GGGG/GGGG/G..G/G..G'], marco: ['El marco', 'YYYY/Y..Y/Y..Y/YYYY'], equis: ['La equis', 'M..M/.MM./.MM./M..M'], zeta: ['La zeta', 'NNNN/..N./.N../NNNN'], ene: ['La ene', 'A..A/AA.A/A.AA/A..A'], copa: ['La copa', 'MMMM/MMMM/.MM./MMMM'],
+    barco: ['El barco', '.CC./.C../BBBB/.BB.'], rayo: ['El rayo', '..YY/.YY./YYYY/.YY.'], gato: ['El gato', 'N..N/NNNN/N.NN/NNNN']
+  },
+  5: {
+    corazon: ['El corazón', '.R.R./RRRRR/RRRRR/.RRR./..R..'], casa: ['La casa', '..R../.RRR./RRRRR/.YYY./.Y.Y.'], arbol: ['El árbol', '..V../.VVV./VVVVV/..B../.BBB.'], pato: ['El pato', '.YY../NYY../.YY.Y/.YYYY/..N.N'], seta: ['La seta', '.RRR./RYRYR/RRRRR/..K../.KKK.'],
+    barco: ['El barco', '..C../..CC./..C../BBBBB/.BBB.'], estrella: ['La estrella', '..Y../YYYYY/.YYY./.YYY./Y...Y'], flor: ['La flor', '.MMM./MMYMM/.MMM./..V../.VV..'], ancla: ['El ancla', '..A../.AAA./..A../A.A.A/.AAA.'], nota: ['La música', '.PPPP/.P..P/.P..P/PP.PP/PP.PP'],
+    paraguas: ['El paraguas', '.MMM./MMMMM/M.B.M/..B../.BB..'], gato: ['El gato', 'N...N/NNNNN/N.N.N/NNNNN/.NNN.'], copa: ['La copa', 'YYYYY/YYYYY/.YYY./..Y../.YYY.'], cara: ['La cara', '.YYY./Y.Y.Y/YYYYY/Y...Y/.YYY.'], pez: ['El pez', '.CC.N/C.CCN/CCCC./CCCCN/.CC.N'],
+    espada: ['La espada', '....G/...GG/B.GG./.BG../B.B..'], marciano: ['El marciano', 'V...V/.VVV./V.V.V/VVVVV/V.V.V'], fantasma: ['El fantasma', '.PPP./P.P.P/PPPPP/PPPPP/P.P.P'], calavera: ['La calavera', '.GGG./G.G.G/GGGGG/.GGG./.G.G.'], cohete: ['El cohete', '..R../.GGG./.G.G./RGGGR/R.N.R'], corona: ['La corona', 'Y.Y.Y/Y.Y.Y/YYYYY/YRYRY/YYYYY']
+  }
+};
+/* Letras para las palabras: varias formas de cada una, para que quepan más combinaciones. El color lo pone la pared. */
+const LETRAS = {
+  A: ['.***./*...*/*****/*...*/*...*', '*****/*...*/*****/*...*/*...*'], C: ['.****/*..../*..../*..../.****', '*****/*..../*..../*..../*****'], D: ['****./*...*/*...*/*...*/****.'], E: ['*****/*..../****./*..../*****', '*****/*..../*****/*..../*****'],
+  F: ['*****/*..../****./*..../*....'], G: ['.****/*..../*..**/*...*/.****', '*****/*..../*.***/*...*/*****'], I: ['*****/..*../..*../..*../*****'], J: ['..***/....*/....*/*...*/.***.', '*****/...*./...*./*..*./****.'], L: ['*..../*..../*..../*..../*****'],
+  M: ['*...*/**.**/*.*.*/*...*/*...*', '*****/*.*.*/*.*.*/*.*.*/*.*.*'], N: ['*...*/**..*/*.*.*/*..**/*...*', '*****/*...*/*...*/*...*/*...*'], O: ['.***./*...*/*...*/*...*/.***.', '*****/*...*/*...*/*...*/*****'], P: ['****./*...*/****./*..../*....', '*****/*...*/*****/*..../*....'],
+  R: ['****./*...*/****./*..*./*...*', '*****/*...*/*****/*..*./*...*'], S: ['.****/*..../.***./....*/****.', '*****/*..../*****/....*/*****'], T: ['*****/..*../..*../..*../..*..'], U: ['*...*/*...*/*...*/*...*/.***.', '*...*/*...*/*...*/*...*/*****'], X: ['*...*/.*.*./..*../.*.*./*...*'], Z: ['*****/...*./..*../.*.../*****']
+};
+for (const l in LETRAS) LETRAS[l].forEach((f, i) => { FIGURAS[5][l + i] = ['La ' + l, f]; });
+if (typeof module !== 'undefined') module.exports = FIGURAS;
+/* Motor de «El teatro de las tres sombras»: figura de cubos, tres sombras y mínimo exacto.
+   Cubo (x, y, z), con z la altura. Pared derecha: se ve x de izquierda a derecha. Pared izquierda: y de derecha a izquierda. Suelo: x a la derecha, y hacia abajo. */
+const Motor = (() => {
+  const F = typeof FIGURAS !== 'undefined' ? FIGURAS : require('./figuras.js');
+  const mapa = (n, id) => { const t = F[n][id][1].split('/'); return t.map((f) => [...f].map((c) => c !== '.')); };
+  /* D[z][x], I[z][y], S[y][x] */
+  function escena(n, der, izq, sue) {
+    const d = mapa(n, der).reverse(), i = mapa(n, izq).reverse().map((f) => f.slice().reverse()), s = mapa(n, sue), cabe = [];
+    for (let z = 0; z < n; z++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) cabe.push(d[z][x] && i[z][y] && s[y][x]);
+    return { n, der, izq, sue, d, i, s, cabe };
+  }
+  const num = (n, x, y, z) => (z * n + y) * n + x;
+  function sombras(n, cubos) { const v = () => Array.from({ length: n }, () => new Array(n).fill(0)), r = { d: v(), i: v(), s: v() }; for (const c of cubos) { const x = c % n, y = Math.floor(c / n) % n, z = Math.floor(c / n / n); r.d[z][x]++; r.i[z][y]++; r.s[y][x]++; } return r; }
+  function posible(e) { const n = e.n, M = []; e.cabe.forEach((v, c) => v && M.push(c)); const r = sombras(n, M); for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) if (!!r.d[a][b] !== e.d[a][b] || !!r.i[a][b] !== e.i[a][b] || !!r.s[a][b] !== e.s[a][b]) return false; return true; }
+  const clavada = (e, cubos) => { const n = e.n, r = sombras(n, cubos); for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) if (!!r.d[a][b] !== e.d[a][b] || !!r.i[a][b] !== e.i[a][b] || !!r.s[a][b] !== e.s[a][b]) return false; return true; };
+
+  /* Menos cubos que hacen falta para tapar lo que queda: cada cubo tapa una casilla de cada sombra, y las tres comparten filas. */
+  function cota(n, D, I, S) {
+    let a = 0, b = 0, c = 0;
+    for (let k = 0; k < n; k++) { let dz = 0, iz = 0, dx = 0, sx = 0, iy = 0, sy = 0; for (let j = 0; j < n; j++) { dz += D[k * n + j]; iz += I[k * n + j]; dx += D[j * n + k]; sx += S[j * n + k]; iy += I[j * n + k]; sy += S[k * n + j]; } a += Math.max(dz, iz); b += Math.max(dx, sx); c += Math.max(iy, sy); }
+    return Math.max(a, b, c);
+  }
+  /* Busca figuras de «k» cubos que contengan «puestos». cuantas = cuántas contar como mucho. Devuelve {n, una, nodos}. */
+  function buscar(e, k, puestos = [], cuantas = 1, tope = 3e6) {
+    const n = e.n, D = [], I = [], S = []; for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) { D.push(+e.d[a][b]); I.push(+e.i[a][b]); S.push(+e.s[a][b]); }
+    const veto = e.cabe.map((v) => v ? 0 : 1), sol = [], res = { n: 0, una: null, nodos: 0, cortado: false };
+    const pon = (c) => { const x = c % n, y = Math.floor(c / n) % n, z = Math.floor(c / n / n), q = [D[z * n + x], I[z * n + y], S[y * n + x]]; D[z * n + x] = I[z * n + y] = S[y * n + x] = 0; sol.push(c); return q; };
+    const quita = (c, q) => { const x = c % n, y = Math.floor(c / n) % n, z = Math.floor(c / n / n); D[z * n + x] = q[0]; I[z * n + y] = q[1]; S[y * n + x] = q[2]; sol.pop(); };
+    for (const c of puestos) { if (veto[c]) return res; pon(c); veto[c] = 1; }
+    const baja = () => {
+      if (++res.nodos > tope) { res.cortado = true; return true; }
+      const quedan = k - sol.length; if (cota(n, D, I, S) > quedan) return false;
+      let mejor = null, m = 1e9; const mira = (l) => { const v = l.filter((c) => !veto[c]); if (v.length < m) { m = v.length; mejor = v; } };
+      for (let a = 0; a < n && m; a++) for (let b = 0; b < n && m; b++) {
+        if (D[a * n + b]) mira(Array.from({ length: n }, (_, y) => num(n, b, y, a)));
+        if (I[a * n + b]) mira(Array.from({ length: n }, (_, x) => num(n, x, b, a)));
+        if (S[a * n + b]) mira(Array.from({ length: n }, (_, z) => num(n, b, a, z)));
+      }
+      if (!mejor) { if (quedan) return false; res.n++; if (!res.una) res.una = sol.slice(); return res.n >= cuantas; }
+      const usados = []; let fin = false;
+      for (const c of mejor) { const q = pon(c); veto[c]++; usados.push(c); fin = baja(); quita(c, q); if (fin) break; }
+      for (const c of usados) veto[c]--; return fin;
+    };
+    baja(); return res;
+  }
+  /* mínimo exacto: la cota y, si no llega, uno más cada vez */
+  function minimo(e, tope) { let k = cota(e.n, e.d.flat().map(Number), e.i.flat().map(Number), e.s.flat().map(Number)); for (; k <= e.n ** 3; k++) { const r = buscar(e, k, [], 1, tope); if (r.cortado) return null; if (r.n) return { k, una: r.una, nodos: r.nodos }; } return null; }
+  /* ---------- pista razonada ---------- */
+  /* {tipo: 'unico'|'va'|'sobra'|'lejos', c, pared, a, b} */
+  function pista(e, puestos, min, tope = 60000) {
+    const n = e.n, r = puestos.length <= min ? buscar(e, min, puestos, 1, tope) : { n: 0 };
+    if (r.n) {
+      const ya = new Set(puestos), faltan = r.una.filter((c) => !ya.has(c)), s = sombras(n, puestos); if (!faltan.length) return { tipo: 'lista' };
+      const mira = (pared, a, b, l) => { const v = l.filter((c) => e.cabe[c]); return v.length === 1 && !ya.has(v[0]) ? { tipo: 'unico', c: v[0], pared, a, b } : null; };
+      for (let a = n - 1; a >= 0; a--) for (let b = 0; b < n; b++) {
+        const q = (e.d[a][b] && mira('d', a, b, e.d.map((_, y) => num(n, b, y, a)))) || (e.i[a][b] && mira('i', a, b, e.d.map((_, x) => num(n, x, b, a)))) || (e.s[a][b] && mira('s', a, b, e.d.map((_, z) => num(n, b, a, z)))); if (q) return q; }
+      const nuevas = (c) => { const x = c % n, y = Math.floor(c / n) % n, z = Math.floor(c / n / n); return !s.d[z][x] + !s.i[z][y] + !s.s[y][x]; };
+      return { tipo: 'va', c: faltan.reduce((m, c) => nuevas(c) > nuevas(m) ? c : m) };
+    }
+    if (r.cortado) return { tipo: 'lejos' };
+    let sol = null; const bien = []; for (const c of puestos) { if (sol && sol.includes(c)) { bien.push(c); continue; } const q = bien.length < min ? buscar(e, min, [...bien, c], 1, tope) : { n: 0 }; if (q.cortado) return { tipo: 'lejos' }; if (!q.n) return { tipo: 'sobra', c }; bien.push(c); sol = q.una; }
+    return { tipo: 'lejos' };
+  }
+
+  /* ---------- funciones al azar y del día ---------- */
+  const azar = (s) => { s = (s ^ 0x9e3779b9) >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const DIBUJOS = {}; for (const n of [3, 4, 5]) DIBUJOS[n] = Object.keys(F[n]).filter((k) => k.length > 2);
+  /* tipo 3, 4, 5 = tres dibujos de ese tamaño; 'P' = una palabra de la lista */
+  function sorteo(r, tipo, palabras) {
+    if (tipo === 'P') { const [w, a, b, c, min] = palabras[Math.floor(r() * palabras.length)]; return { n: 5, der: a, izq: b, sue: c, min, palabra: w }; }
+    for (;;) { const K = DIBUJOS[tipo], q = () => K[Math.floor(r() * K.length)], a = q(), b = q(), c = q(); if (a === b || b === c || a === c) continue; const e = escena(tipo, a, b, c); if (!posible(e)) continue; const m = minimo(e, 6000); if (m && e.cabe.filter(Boolean).length > m.k + tipo - 2) return { n: tipo, der: a, izq: b, sue: c, min: m.k }; }
+  }
+  const SEMANA = ['P', 3, 4, 'P', 4, 5, 5];                  // domingo … sábado
+  const delDia = (f, palabras) => sorteo(azar(f.getFullYear() * 10000 + (f.getMonth() + 1) * 100 + f.getDate()), SEMANA[f.getDay()], palabras);
+  const deSemilla = (s, palabras) => { const r = azar(s * 7 + 3), q = r(); return sorteo(r, q < .35 ? 4 : q < .8 ? 5 : 'P', palabras); };
+  return { FIGURAS: F, DIBUJOS, escena, posible, clavada, sombras, buscar, minimo, cota, num, pista, azar, sorteo, delDia, deSemilla };
+})();
+if (typeof module !== 'undefined') module.exports = Motor;
+/* Lo escribe generar.js: no tocar a mano. */
+const NIVELES = [
+  {"n":3,"der":"ele","izq":"aro","sue":"hache","min":10},
+  {"n":3,"der":"copa","izq":"cruz","sue":"casita","min":7},
+  {"n":3,"der":"ele","izq":"escalera","sue":"hache","min":8},
+  {"n":3,"der":"cruz","izq":"casita","sue":"ese","min":6},
+  {"n":3,"der":"aro","izq":"ese","sue":"copa","min":8},
+  {"n":3,"der":"aro","izq":"ese","sue":"hache","min":8},
+  {"n":4,"der":"marco","izq":"puente","sue":"gato","min":17},
+  {"n":4,"der":"perro","izq":"rayo","sue":"seta","min":14},
+  {"n":4,"der":"casa","izq":"zeta","sue":"arbol","min":16},
+  {"n":4,"der":"ene","izq":"barco","sue":"silla","min":12},
+  {"n":4,"der":"copa","izq":"zeta","sue":"arbol","min":14},
+  {"n":4,"der":"casa","izq":"copa","sue":"rayo","min":16},
+  {"n":5,"der":"fantasma","izq":"espada","sue":"seta","min":22},
+  {"n":5,"der":"marciano","izq":"cohete","sue":"paraguas","min":20},
+  {"n":5,"der":"corona","izq":"ancla","sue":"cara","min":24},
+  {"n":5,"der":"flor","izq":"pez","sue":"arbol","min":21},
+  {"n":5,"der":"barco","izq":"gato","sue":"copa","min":22},
+  {"n":5,"der":"casa","izq":"calavera","sue":"corazon","min":18},
+  {"n":5,"der":"U1","izq":"L0","sue":"Z0","min":19,"palabra":"LUZ"},
+  {"n":5,"der":"C0","izq":"E1","sue":"O1","min":21,"palabra":"ECO"},
+  {"n":5,"der":"I0","izq":"C1","sue":"D0","min":17,"palabra":"CID"},
+  {"n":5,"der":"S0","izq":"A1","sue":"I0","min":20,"palabra":"ASÍ"},
+  {"n":5,"der":"O1","izq":"T0","sue":"S1","min":24,"palabra":"TOS"},
+  {"n":5,"der":"A0","izq":"P1","sue":"Z0","min":20,"palabra":"PAZ"},
+  {"n":5,"der":"E0","izq":"G1","sue":"L0","min":25,"palabra":"GEL"},
+  {"n":5,"der":"E0","izq":"M1","sue":"S1","min":22,"palabra":"MES"},
+  {"n":5,"der":"O1","izq":"G1","sue":"L0","min":24,"palabra":"GOL"},
+  {"n":5,"der":"A1","izq":"M1","sue":"R0","min":22,"palabra":"MAR"},
+  {"n":5,"der":"E0","izq":"F0","sue":"O1","min":22,"palabra":"FEO"},
+  {"n":5,"der":"E0","izq":"P1","sue":"Z0","min":20,"palabra":"PEZ"}
+];
+const PALABRAS = [["PAN","A1","P0","N0",21],["DON","O1","D0","N0",20],["ZOO","O1","Z0","O0",18],["ECO","C0","E1","O1",21],["MUS","U0","M1","S1",23],["CID","I0","C1","D0",17],["UNO","N0","U0","O1",20],["TES","E0","T0","S1",24],["LEO","E0","L0","O1",23],["ASÍ","S0","A1","I0",20],["TÍA","I0","T0","A0",18],["TOS","O1","T0","S1",24],["COL","O1","C1","L0",22],["CAL","A1","C1","L0",22],["PAZ","A0","P1","Z0",20],["ANA","N1","A1","A1",21],["GEL","E0","G1","L0",25],["ASA","S1","A0","A1",22],["LUZ","U1","L0","Z0",19],["OLÉ","L0","O1","E0",24],["OSO","S0","O1","O1",19],["MES","E0","M1","S1",22],["GAS","A1","G0","S1",22],["GOL","O1","G1","L0",24],["SED","E0","S1","D0",20],["MAR","A1","M1","R0",22],["SUR","U1","S1","R1",23],["IRA","R0","I0","A1",21],["SER","E0","S0","R0",18],["FEO","E0","F0","O1",22],["OJO","J1","O1","O1",21],["ORO","R0","O1","O1",19],["PEZ","E0","P1","Z0",20]];
+if (typeof module !== 'undefined') module.exports = { NIVELES, PALABRAS };
+/* Sonido sintetizado: cada sombra nueva es una nota de campanilla; al clavar las tres, fanfarria y aplausos. Sin archivos. */
+const Sonido = (() => {
+  let ctx = null, maestro = null, bus = null, mudo = false;
+  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12), ESCALA = [60, 62, 64, 67, 69, 72, 74, 76, 79, 81];
+  function abre() {
+    if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); maestro = ctx.createGain(); maestro.gain.value = mudo ? 0 : .9; const l = ctx.createDynamicsCompressor(); l.threshold.value = -12; l.ratio.value = 6; maestro.connect(l); l.connect(ctx.destination); }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {}); return ctx;
+  }
+  function nota(t, m, larga, vol, tipo = 'sine', sal = maestro) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = tipo; o.frequency.value = hz(m); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0004, t + larga); o.connect(g); g.connect(sal); o.start(t); o.stop(t + larga + .02); }
+  function ruido(t, dur, f, vol, tipo, sal = maestro) { const n = Math.max(1, Math.floor(ctx.sampleRate * dur)), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; const s = ctx.createBufferSource(), q = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = b; q.type = tipo; q.frequency.value = f; q.Q.value = 1.1; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); s.connect(q); q.connect(g); g.connect(sal); s.start(t); }
+  /* grados: alturas (0-9) de las sombras que se encienden; sin ninguna, solo el golpe de la madera */
+  function pon(grados) { if (!abre()) return; const t = ctx.currentTime + .01; ruido(t, .05, 900, .35, 'bandpass'); grados.forEach((g, i) => { const m = ESCALA[g] + 12; nota(t + .05 + i * .075, m, .7, .2); nota(t + .05 + i * .075, m + 12, .3, .05); }); }
+  function quita() { if (!abre()) return; const t = ctx.currentTime + .01; ruido(t, .06, 500, .35, 'bandpass'); nota(t, 55, .16, .12, 'triangle'); nota(t + .07, 50, .2, .12, 'triangle'); }
+  function toque() { if (abre()) ruido(ctx.currentTime + .005, .025, 2600, .16, 'bandpass'); }
+  function no() { if (!abre()) return; const t = ctx.currentTime + .01; nota(t, 46, .13, .1, 'square'); nota(t + .1, 43, .2, .1, 'square'); }
+  function para() { if (!bus) return; const b = bus, t = ctx.currentTime; bus = null; b.gain.setValueAtTime(b.gain.value, t); b.gain.linearRampToValueAtTime(0, t + .06); setTimeout(() => b.disconnect(), 120); }
+  /* estrellas: con tres, la fanfarria entera; si no, solo el final */
+  function gana(estrellas) {
+    if (!abre()) return; para(); bus = ctx.createGain(); bus.connect(maestro); const p = .12, t0 = ctx.currentTime + .1, b = bus;
+    const v = (tipo, vol) => ([i, m, d]) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = t0 + i * p, f = t + d * p * .94; o.type = tipo; o.frequency.value = hz(m); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.setValueAtTime(vol * .8, f - .03); g.gain.linearRampToValueAtTime(0, f); o.connect(g); g.connect(b); o.start(t); o.stop(f + .02); };
+    const todo = estrellas === 3, q = todo ? 12 : 0, fin = q + 7;
+    if (todo) { [[0, 67, 1], [1, 67, 1], [2, 67, 1], [3, 72, 3], [6, 71, 1], [7, 72, 1], [8, 74, 2], [10, 67, 2]].forEach(v('square', .08)); [[3, 64, 3], [8, 65, 2]].forEach(v('square', .045)); [[0, 55, 2.6], [3, 48, 3], [6, 53, 2], [8, 55, 2], [10, 43, 2]].forEach(v('triangle', .2)); }
+    [[q, 76, 1], [q + 1, 79, 1], [q + 2, 84, 5]].forEach(v('square', .08)); [[q + 2, 79, 5]].forEach(v('square', .045)); [[q, 55, 1.8], [q + 2, 48, 5]].forEach(v('triangle', .2));
+    const t1 = t0 + (fin - 5) * p, dur = todo ? 2.6 : 1.2; for (let i = 0; i < dur * 42; i++) { const a = Math.random(); ruido(t1 + a * dur, .03 + Math.random() * .02, 900 + Math.random() * 1500, .3 * (1 - a * .75) * (.4 + Math.random() * .6), 'bandpass', b); }
+  }
+  function silencia(m) { mudo = m; if (maestro) maestro.gain.setTargetAtTime(m ? 0 : .9, ctx.currentTime, .02); }
+  return { abre, pon, quita, toque, no, gana, para, silencia };
+})();
+/* El teatro en pixel-art: dos telones de papel y una alfombra donde caen las tres sombras, y en medio los cubos colgados.
+   Alto fijo de 252 puntos; el ancho cambia con la pantalla (264 a 460). */
+const Escena = (() => {
+  const H = 252, T = '#2b1b4d', OY = 126;
+  /* claro, vivo, oscuro, pastel */
+  const PINTURA = { R: ['#ff9aa5', '#ff4d5e', '#c22440', '#ffd9dd'], A: ['#a3bcff', '#3f74ff', '#2447bf', '#d6e1ff'], V: ['#9bf0a6', '#35c759', '#178a3c', '#d3f5d9'], M: ['#ffa3c6', '#ff4d8d', '#c2185b', '#ffd9e7'], N: ['#ffc27a', '#ff8f1f', '#c9600a', '#ffe3c2'], C: ['#9df0f2', '#18bfd0', '#0b8596', '#cdf3f5'],
+    B: ['#d9a06c', '#a8683a', '#6f4120', '#ecd6c3'], Y: ['#fff09a', '#ffd21a', '#cf9a00', '#fff3b8'], G: ['#cdd3e4', '#97a0ba', '#646d8c', '#e2e6f0'], K: ['#ffd9a8', '#eeb06c', '#b87a38', '#fbe6cb'], P: ['#dcb4ff', '#a855f7', '#7430b8', '#ecd9ff'] };
+  const DE_PARED = { i: 'R', d: 'A', s: 'V' }, PISO = ['R', 'N', 'Y', 'V', 'A'].map((k) => PINTURA[k]);
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return { c, x }; };
+  const fr = (x, col, X, Y, w, h) => { x.fillStyle = col; x.fillRect(Math.round(X), Math.round(Y), w, h); };
+  const caja = (x, out, fill, X, Y, w, h) => { fr(x, out, X, Y, w, h); fr(x, fill, X + 1, Y + 1, w - 2, h - 2); };
+  function el(x, col, cx, cy, rx, ry) { x.fillStyle = col; cx = Math.round(cx); cy = Math.round(cy); for (let y = -ry; y <= ry; y++) { const h = Math.round(rx * Math.sqrt(Math.max(0, 1 - (y * y) / (ry * ry || 1)))); x.fillRect(cx - h, cy + y, 2 * h + 1, 1); } }
+  const elo = (x, out, fill, cx, cy, rx, ry) => { el(x, out, cx, cy, rx, ry); el(x, fill, cx, cy, rx - 1, ry - 1); };
+  function ln(x, col, x0, y0, x1, y1) { x.fillStyle = col; x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1); const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let e = dx + dy; for (;;) { x.fillRect(x0, y0, 1, 1); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } } }
+  const estrella = (x, cx, cy, col) => { fr(x, col, cx, cy - 3, 1, 7); fr(x, col, cx - 3, cy, 7, 1); fr(x, col, cx - 1, cy - 1, 3, 3); fr(x, '#fff', cx, cy - 1, 1, 1); };
+
+  let W = 320, cv = null, x = null, fondo = null, delante = null, g = null, L = null, sprites = [];
+  const S = { cubos: [], piso: 0, ojo: false, foco: null, marca: null, fin: false, fiesta: 0 }; let haces = [], cae = null, mancha = null, telon = 0, anda = false;
+  const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- geometría ---------- */
+  function medidas(n) { const u = { 3: 26, 4: 20, 5: 16 }[n]; return { n, u, m: u / 2, h: u, gx: 40, gz: 34, cx: Math.round(W / 2) }; }
+  const yD = (k) => OY - g.gx / 2 + (k >> 1);                                 // borde de abajo de una pared a k puntos de la esquina
+  const celdaD = (a, z, f) => { for (let j = 0; j < g.u; j++) f(g.cx + g.gx + a * g.u + j, yD(a * g.u + j) - (z + 1) * g.h, j); };
+  const celdaI = (b, z, f) => { for (let j = 0; j < g.u; j++) f(g.cx - g.gx - 1 - b * g.u - j, yD(b * g.u + j) - (z + 1) * g.h, j); };
+  /* rombo: columnas de un azulejo del suelo a la altura «alto» (en puntos) */
+  const rombo = (a, b, alto, f) => { const sx = g.cx + (a - b) * g.u - g.u, sy = OY + (a + b) * g.m - alto; for (let i = 0; i < 2 * g.u; i++) { const d = i < g.u ? i : 2 * g.u - 1 - i, o = d >> 1; f(sx + i, sy + g.m - 1 - o, 1 + 2 * o, d, i); } };
+
+  function sprite(col, fino) {
+    const u = g.u, { c, x: q } = mk(2 * u, u - 1 + g.h), [cl, vi, os] = col;
+    for (let i = 0; i < 2 * u; i++) { const d = i < u ? i : 2 * u - 1 - i, o = d >> 1, y0 = g.m - 1 - o, y1 = g.m + o;
+      if (!fino) { fr(q, cl, i, y0, 1, 1 + 2 * o); fr(q, i < u ? vi : os, i, y1, 1, g.h); if (o > 2) fr(q, '#ffffff', i, y0 + 2, 1, i < u ? 1 : 0); }
+      const b = fino ? vi : T; fr(q, b, i, y0, 1, 1); fr(q, b, i, y1 + g.h - 1, 1, 1); fr(q, fino ? vi : os, i, y1 - 1, 1, fino ? 1 : 1); if (d === 0) fr(q, b, i, y0, 1, g.h + 1); }
+    fr(q, fino ? vi : os, u - 1, u - 1, 1, g.h - 1); if (!fino) { fr(q, cl, u - 1, u - 1, 1, g.h - 2); for (const [X, Y] of [[3, g.m + 5], [u - 5, u + 1]]) fr(q, cl, X, Y, 2, 2); }
+    return c;
+  }
+
+  /* ---------- decorado fijo ---------- */
+  function cortina(q, X, w, y1, lado) { for (let i = 0; i < w; i++) { const k = i % 9, col = k < 2 ? '#c22440' : k < 5 ? '#ff4d5e' : k < 7 ? '#ff7381' : '#e2384c'; const cae2 = Math.round(Math.sin(i / 9 * 6.28) * 2); fr(q, col, X + i, 0, 1, y1 + cae2); fr(q, '#ffd21a', X + i, y1 + cae2, 1, 3); fr(q, T, X + i, y1 + cae2 + 3, 1, 1); } fr(q, T, lado > 0 ? X + w : X - 1, 0, 1, y1 + 2); }
+  function decorado() {
+    let { c, x: q } = mk(W, H); const cx = g.cx;
+    /* cielo pintado */
+    ['#bfe6ff', '#cdeeff', '#dcf4ff', '#eaf9ff', '#fff6dc', '#ffeccc'].forEach((k, i) => fr(q, k, 0, i * 25, W, 26));
+    for (const [X, Y] of [[cx - 12, 74], [cx - 176, 60], [cx + 168, 52], [cx - 96, 30], [cx + 100, 32]]) { el(q, '#ffffff', X, Y, 12, 4); el(q, '#ffffff', X - 5, Y - 3, 6, 4); el(q, '#ffffff', X + 4, Y - 4, 7, 5); }
+    /* colinas de cartón */
+    for (let i = 0; i < W; i++) { const a = Math.round(118 - 9 * Math.sin((i - cx) / 38 + .8) - 4 * Math.sin((i - cx) / 15)), b = Math.round(128 - 6 * Math.sin((i - cx) / 27 + 3)); fr(q, '#8fe0a0', i, a, 1, 40); fr(q, '#5cc977', i, a, 1, 1); fr(q, '#6fd38a', i, b, 1, 40); fr(q, '#35a85a', i, b, 1, 1); }
+    /* tablas del escenario */
+    fr(q, T, 0, 141, W, 1); for (let j = 0; j < 9; j++) { fr(q, j % 2 ? '#f4bd82' : '#f9ca94', 0, 142 + j * 11, W, 11); fr(q, '#d9985a', 0, 152 + j * 11, W, 1); for (let i = (j * 37) % 60 - 20; i < W; i += 60) fr(q, '#d9985a', i, 142 + j * 11, 1, 10); }
+    fr(q, T, 0, 241, W, 1); fr(q, '#b3263f', 0, 242, W, 10); for (let i = 4; i < W; i += 14) { elo(q, T, '#fff09a', i, 243, 3, 3); }
+    /* decorado de los lados, solo si cabe */
+    if (W > 400) {
+      const a = cx - 158, b = cx + 158;
+      caja(q, T, '#a855f7', a - 22, 176, 44, 26); fr(q, '#7430b8', a - 21, 184, 42, 2); fr(q, '#ffd21a', a - 4, 182, 8, 7); fr(q, T, a - 1, 184, 2, 3); fr(q, '#dcb4ff', a - 21, 177, 42, 2);
+      [['R', -18, 166], ['C', -7, 162], ['Y', 4, 166], ['V', 12, 158], ['M', -12, 154]].forEach(([k, X, Y]) => { caja(q, T, PINTURA[k][1], a + X, Y, 11, 11); fr(q, PINTURA[k][0], a + X + 1, Y + 1, 9, 2); }); caja(q, T, '#a855f7', a - 22, 176, 44, 26); fr(q, '#dcb4ff', a - 21, 177, 42, 2); fr(q, '#7430b8', a - 21, 188, 42, 2); caja(q, T, '#ffd21a', a - 5, 184, 10, 9); fr(q, T, a - 1, 187, 2, 3);
+      caja(q, T, '#ff8f1f', b - 10, 184, 20, 18); fr(q, '#ffc27a', b - 9, 185, 18, 2); caja(q, T, '#ff8f1f', b - 12, 180, 24, 6); for (const [X, Y, r] of [[-11, 168, 7], [10, 166, 7], [0, 158, 9], [-5, 172, 6], [7, 174, 6]]) { elo(q, T, '#35c759', b + X, Y, r, r - 1); el(q, '#9bf0a6', b + X - 2, Y - 2, 2, 1); } for (const [X, Y] of [[-10, 165], [9, 163], [1, 154], [4, 171]]) { fr(q, '#ff4d8d', b + X - 1, Y - 1, 4, 4); fr(q, '#ffd21a', b + X, Y, 2, 2); }
+    }
+    /* estrellas de cartón colgadas */
+    for (const [X, Y, k] of [[cx - 24, 46, '#ffd21a'], [cx + 25, 54, '#ff4d8d'], [cx - 28, 88, '#18bfd0'], [cx + 27, 96, '#a855f7'], [cx - 150, 46, '#ff8f1f'], [cx + 146, 74, '#ffd21a'], [cx - 170, 100, '#35c759'], [cx + 172, 104, '#ff4d5e']]) { fr(q, '#ffffff', X, 0, 1, Y - 3); estrella(q, X, Y, k); }
+    /* los tres soportes: dos telones de papel y la alfombra */
+    const N = g.n * g.u, M = 6; for (let j = -M; j < N + M; j++) { const y1 = OY - g.gx / 2 + (j >> 1) + M, y0 = y1 - N - 2 * M, borde = j < -M + 1 || j >= N + M - 1, marco = j < -M + 4 || j >= N + M - 4; for (const s of [1, -1]) { const X = s > 0 ? g.cx + g.gx + j : g.cx - g.gx - 1 - j; if (j === -2 || j === N + 1) { for (let k = 0; k < 3; k++) fr(q, k === 1 ? '#a8683a' : T, X - 1 + k, y1, 1, 16); } fr(q, T, X, y0, 1, N + 2 * M); if (borde) continue; fr(q, marco ? '#eeb06c' : '#ffd9a8', X, y0 + 1, 1, 3); fr(q, marco ? '#d18f4a' : '#fffaf0', X, y0 + 4, 1, N + 2 * M - 8); fr(q, '#b87a38', X, y1 - 4, 1, 3); } }
+    { const R = N + 2 * M; for (let i = 0; i < 2 * R; i++) { const d = i < R ? i : 2 * R - 1 - i, o = d >> 1, X = g.cx - R + i, c0 = OY + g.gz + N / 2; fr(q, T, X, c0 - 1 - o, 1, 2 * o + 3); if (d > 1) { fr(q, '#ff8fb8', X, c0 - o, 1, 2 * o + 1); if (d > 5) fr(q, '#fffaf0', X, c0 + 2 - o, 1, 2 * o - 3); } } for (let k = 0; k < R; k += 6) for (const s of [1, -1]) { const X = g.cx + s * k - (s < 0 ? 1 : 0); fr(q, '#ffd21a', X, OY + g.gz + N / 2 + ((R - k) >> 1) + 1, 1, 3); } }
+    /* cuadrícula tenue en el papel */
+    for (let a = 0; a < g.n; a++) for (let b = 0; b < g.n; b++) { celdaD(a, b, (X, Y, j) => { fr(q, '#efe3cf', X, Y, 1, 1); if (!j) fr(q, '#efe3cf', X, Y, 1, g.h); }); celdaI(a, b, (X, Y, j) => { fr(q, '#efe3cf', X, Y, 1, 1); if (!j) fr(q, '#efe3cf', X, Y, 1, g.h); }); rombo(a, b, -g.gz, (X, Y) => fr(q, '#efe3cf', X, Y, 1, 1)); }
+    fondo = c;
+    /* delante: focos, telón y público */
+    const D = mk(W, H); q = D.x;
+    delante = D.c;
+    foco(q, g.cx - 116, 206, 1); foco(q, g.cx + 116, 206, -1);
+    const w = Math.max(12, Math.round((W - 250) / 2 * .62)); cortina(q, 0, w, 196, 1); cortina(q, W - w, w, 196, -1); fr(q, '#ffd21a', 0, 120, w, 4); fr(q, T, 0, 124, w, 1); fr(q, T, 0, 119, w, 1); fr(q, '#ffd21a', W - w, 120, w, 4); fr(q, T, W - w, 124, w, 1); fr(q, T, W - w, 119, w, 1);
+    for (let i = 0; i < W; i++) { const k = (i - g.cx + 600) % 40, y = 9 + Math.round(8 * Math.sin(k / 40 * Math.PI)), p = (i - g.cx + 600) % 8; fr(q, p < 1 ? '#c22440' : p < 4 ? '#ff4d5e' : p < 6 ? '#ff7381' : '#e2384c', i, 0, 1, y); fr(q, '#ffd21a', i, y, 1, 3); fr(q, T, i, y + 3, 1, 1); if (!(i % 2)) fr(q, '#cf9a00', i, y + 2, 1, 1); }
+    /* foco de arriba */
+    const X = g.cx; fr(q, T, X - 1, 14, 3, 8); caja(q, T, '#97a0ba', X - 9, 20, 19, 11); fr(q, '#cdd3e4', X - 8, 21, 17, 2); caja(q, T, '#fff09a', X - 11, 30, 23, 5); fr(q, '#ffffff', X - 7, 31, 8, 1);
+  }
+  function foco(q, X, Y, s) { for (const k of [-8, 0, 8]) ln(q, T, X, Y, X + k, Y + 24); ln(q, T, X + 1, Y, X + 1, Y + 24); elo(q, T, '#97a0ba', X, Y - 5, 9, 9); el(q, '#cdd3e4', X - 2, Y - 8, 4, 3); for (let i = 0; i < 12; i++) { fr(q, T, X + s * (5 + (i >> 1)), Y - 18 + i, 1, 1); } elo(q, T, '#fff09a', X + s * 7, Y - 11, 5, 6); el(q, '#ffffff', X + s * 7 - 1, Y - 13, 2, 2); }
+
+  /* público visto por detrás; con la función clavada, salta */
+  const PUBLICO = [['oso', '#a8683a', '#d9a06c'], ['conejo', '#ffffff', '#ffa3c6'], ['gato', '#ff8f1f', '#ffd9a8'], ['rana', '#35c759', '#9bf0a6'], ['cerdo', '#ffa3c6', '#ff4d8d'], ['pollo', '#ffd21a', '#ff8f1f'], ['raton', '#cdd3e4', '#ffa3c6'], ['zorro', '#ff4d5e', '#ffffff']];
+  function publico(t) {
+    const sitios = []; for (let k = 0; 44 + k * 27 < W / 2 + 4; k++) sitios.push(g.cx - 44 - k * 27, g.cx + 44 + k * 27);
+    sitios.forEach((X, i) => { const [q, a, b] = PUBLICO[(i * 3 + (i >> 1)) % 8], lejos = Math.abs(X - g.cx) > 70, y = (lejos ? 243 : 249) - (S.fiesta ? Math.round(Math.abs(Math.sin(t / 130 + i * 1.3)) * 8) : 0);
+      if (q === 'conejo') for (const s of [-5, 5]) { elo(x, T, a, X + s, y - 15, 3, 9); el(x, b, X + s, y - 14, 1, 6); }
+      if (q === 'oso' || q === 'raton') for (const s of [-9, 9]) { const r = q === 'raton' ? 6 : 5; elo(x, T, a, X + s, y - 8, r, r); el(x, b, X + s, y - 8, r - 3, r - 3); }
+      if (q === 'gato' || q === 'zorro' || q === 'cerdo') for (const s of [-1, 1]) for (let k = 0; k < 9; k++) { fr(x, T, X + s * 7 - 1 - (k >> 1), y - 17 + k, 3 + (k >> 1) * 2, 1); if (k > 2) fr(x, b, X + s * 7 - (k >> 2), y - 17 + k, 1 + (k >> 2) * 2, 1); }
+      if (q === 'rana') for (const s of [-6, 6]) { elo(x, T, a, X + s, y - 11, 5, 5); }
+      if (q === 'pollo') { for (const s of [-3, 0, 3]) elo(x, T, '#ff4d5e', X + s, y - 13 + Math.abs(s) / 3, 2, 4); }
+      elo(x, T, a, X, y, 11, 10); el(x, b, X - 4, y - 5, 3, 1); if (i % 3 === 1) { fr(x, T, X - 7, y + 4, 15, 4); fr(x, PINTURA.C[1], X - 6, y + 5, 13, 2); }
+      if (S.fiesta) for (const s of [-1, 1]) elo(x, T, a, X + s * 13, y - 6 - Math.round(Math.abs(Math.sin(t / 90 + i)) * 4), 3, 3); });
+  }
+
+  /* ---------- lo que cambia ---------- */
+  const trazos = (j, k) => (j + k) % 4 < 2;
+  function paredes() {
+    const r = Motor.sombras(g.n, S.cubos), n = g.n;
+    const plana = (celda) => (a, z, col, puesta) => celda(a, z, (X, Y, j) => { if (puesta) { fr(x, col[1], X, Y, 1, g.h); fr(x, col[0], X, Y, 1, 2); fr(x, col[2], X, Y + g.h - 1, 1, 1); if (j === g.u - 1) fr(x, col[2], X, Y, 1, g.h); } else { fr(x, col[3], X, Y, 1, g.h); if (trazos(j, 0)) { fr(x, col[1], X, Y + 1, 1, 1); fr(x, col[1], X, Y + g.h - 2, 1, 1); } if (j === 1 || j === g.u - 2) for (let k = 1; k < g.h - 1; k++) if (trazos(k, 1)) fr(x, col[1], X, Y + k, 1, 1); } });
+    const D = plana(celdaD), I = plana(celdaI);
+    for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) {
+      if (L.CD[a][b]) D(b, a, PINTURA[L.CD[a][b]], r.d[a][b]); if (L.CI[a][b]) I(b, a, PINTURA[L.CI[a][b]], r.i[a][b]);
+      if (L.CS[a][b]) { const col = PINTURA[L.CS[a][b]], on = r.s[a][b]; rombo(b, a, -g.gz, (X, Y, alto, d, i) => { if (on) { fr(x, col[1], X, Y, 1, alto); fr(x, col[0], X, Y, 1, 1); fr(x, col[2], X, Y + alto - 1, 1, 1); } else { fr(x, col[3], X, Y, 1, alto); if (d > 3 && trazos(d, 0)) { fr(x, col[1], X, Y + 1, 1, 1); fr(x, col[1], X, Y + alto - 2, 1, 1); } } }); }
+    }
+  }
+  /* la franja del piso elegido, en las dos paredes */
+  function franja() { const c = PISO[S.piso][2], n = g.n; for (const f of [celdaD, celdaI]) for (let a = 0; a < n; a++) f(a, S.piso, (X, Y, j) => { fr(x, c, X, Y - 1, 1, 2); fr(x, c, X, Y + g.h - 1, 1, 2); if ((!a && !j) || (a === n - 1 && j === g.u - 1)) fr(x, c, X, Y, 1, g.h); }); }
+  function plancha() { const n = g.n, col = PISO[S.piso], alto = S.piso * g.h; x.globalAlpha = .3; for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) rombo(a, b, alto, (X, Y, k) => fr(x, col[0], X, Y, 1, k)); x.globalAlpha = .85; for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) rombo(a, b, alto, (X, Y, k, d) => { const bd = a === 0 && b === 0; if (d % 4 < 2 || bd) fr(x, col[2], X, Y, 1, 1); if ((a === n - 1 && X >= g.cx + (a - b) * g.u) || (b === n - 1 && X < g.cx + (a - b) * g.u)) fr(x, col[2], X, Y + k - 1, 1, 1); if ((b === 0 && X >= g.cx + (a - b) * g.u) || (a === 0 && X < g.cx + (a - b) * g.u)) fr(x, col[2], X, Y, 1, 1); }); x.globalAlpha = 1; }
+  const xyz = (c) => [c % g.n, Math.floor(c / g.n) % g.n, Math.floor(c / g.n / g.n)];
+  function cubo(c, spr, dy = 0, alfa = 1) { const [a, b, z] = xyz(c); x.globalAlpha = alfa; x.drawImage(spr, g.cx + (a - b) * g.u - g.u, OY + (a + b) * g.m - (z + 1) * g.h - dy); x.globalAlpha = 1; }
+  function marcaCelda(pared, a, b, col) { const f = pared === 'd' ? celdaD : celdaI; if (pared === 's') rombo(b, a, -g.gz, (X, Y, k) => { fr(x, col, X, Y, 1, 2); fr(x, col, X, Y + k - 2, 1, 2); }); else f(b, a, (X, Y, j) => { fr(x, col, X, Y, 1, 2); fr(x, col, X, Y + g.h - 2, 1, 2); if (j < 2 || j > g.u - 3) fr(x, col, X, Y, 1, g.h); }); }
+  /* los tres haces de luz de un cubo recién colgado */
+  function haz(c, f) { const [a, b, z] = xyz(c), P = 22, tono = [L.CD[z][a], L.CI[z][b], L.CS[b][a]].map((k) => PINTURA[k][1]); x.globalAlpha = .17 * Math.sqrt(1 - f);
+    const dD = [g.gx + b * g.u, -(g.gx / 2 + b * g.m)], dI = [-(g.gx + a * g.u), -(g.gx / 2 + a * g.m)], dS = g.gz + z * g.h, hasta = Math.min(1, f * 2.4);
+    for (let k = 0; k <= P * hasta; k++) { const q = 1 - k / P; x.fillStyle = tono[0]; celdaD(a, z, (X, Y) => x.fillRect(Math.round(X - dD[0] * q), Math.round(Y - dD[1] * q), 1, g.h)); x.fillStyle = tono[1]; celdaI(b, z, (X, Y) => x.fillRect(Math.round(X - dI[0] * q), Math.round(Y - dI[1] * q), 1, g.h)); x.fillStyle = tono[2]; rombo(a, b, -g.gz, (X, Y, l) => x.fillRect(X, Math.round(Y - dS * q), 1, l)); }
+    x.globalAlpha = 1; }
+
+  function pinta(t = performance.now()) {
+    if (!x || !L) return; x.drawImage(fondo, 0, 0); paredes(); if (!S.fin) franja();
+    if (mancha) { const f = (t - mancha.t) / 900; if (f >= 1) mancha = null; else if (Math.floor(f * 6) % 2 === 0) mancha.l.forEach(([p, a, b]) => marcaCelda(p, a, b, '#e0002d')); }
+    if (S.marca) marcaCelda(S.marca[0], S.marca[1], S.marca[2], T);
+    haces = haces.filter((h) => t - h.t < 760); haces.forEach((h) => haz(h.c, (t - h.t) / 760));
+    const v = S.cubos.slice().sort((p, q) => { const a = xyz(p), b = xyz(q); return a[2] - b[2] || a[0] + a[1] - b[0] - b[1]; }); let pl = S.fin || S.ojo;
+    for (const c of v) { const z = Math.floor(c / g.n / g.n); if (!pl && z >= S.piso) { plancha(); pl = true; } if (cae && cae.c === c) { const f = Math.min(1, (t - cae.t) / 170); cubo(c, sprites[z], Math.round(18 * (1 - f) * (1 - f)), .4 + .6 * f); if (f >= 1) cae = null; } else cubo(c, S.ojo ? sprites[z + 5] : sprites[z], 0, S.ojo ? .8 : 1); }
+    if (!pl) plancha(); if (S.foco !== null && !S.fin) { cubo(S.foco, sprites[10]); const [a, b, z] = xyz(S.foco); marcaCelda('d', z, a, T); marcaCelda('i', z, b, T); marcaCelda('s', b, a, T); }
+    x.drawImage(delante, 0, 0); publico(t);
+    if (telon) { const f = Math.min(1, (t - telon) / 620), w = Math.round((W / 2 + 6) * (1 - f * f * (3 - 2 * f))); if (f >= 1) telon = 0; else if (w > 0) { cortina(x, w - Math.ceil(W / 2) - 6, Math.ceil(W / 2) + 6, 228, 1); cortina(x, W - w, Math.ceil(W / 2) + 6, 228, -1); } }
+  }
+  const vivo = () => haces.length || cae || mancha || telon || S.fiesta;
+  function cuadro(t) { pinta(t); if (vivo()) requestAnimationFrame(cuadro); else { anda = false; pinta(t); } }
+  function mueve() { if (!x) return; if (vivo()) { if (!anda) { anda = true; requestAnimationFrame(cuadro); } } else pinta(); }
+
+  /* ---------- hacia fuera ---------- */
+  const mapa = (id, pared) => { const t = Motor.FIGURAS[g.n][id][1].split('/').map((f) => [...f].map((c) => c === '.' ? '' : c === '*' ? DE_PARED[pared] : c)); return pared === 's' ? t : pared === 'd' ? t.reverse() : t.reverse().map((f) => f.reverse()); };
+  function prepara() { if (!cv || !L) return; cv.width = W; cv.height = H; x = cv.getContext('2d'); x.imageSmoothingEnabled = false; g = medidas(L.n); L.CD = mapa(L.der, 'd'); L.CI = mapa(L.izq, 'i'); L.CS = mapa(L.sue, 's'); sprites = [...PISO.map((p) => sprite(p)), ...PISO.map((p) => sprite([p[0], p[2], p[2]], true)), sprite([T, T, T], true)]; decorado(); }
+  function funcion(niv, abre) { L = { ...niv }; haces = []; cae = mancha = null; Object.assign(S, { cubos: [], ojo: false, foco: null, marca: null, fin: false, fiesta: 0 }); telon = abre && !quieto() ? performance.now() : 0; prepara(); mueve(); }
+  function ancho(w) { w = Math.max(264, Math.min(460, Math.round(w / 2) * 2)); if (w === W && x) return; W = w; prepara(); mueve(); }
+  function pon(c) { if (!quieto()) { const t = performance.now(); cae = { c, t }; haces.push({ c, t }); } mueve(); }
+  function ensucia(l) { mancha = { t: performance.now(), l }; mueve(); }
+  /* qué hay en un punto de la escena: {c} un cubo, {a, b} una casilla del piso elegido, {z} una fila de pared */
+  function toca(X, Y) {
+    const v = S.cubos.slice().sort((p, q) => { const a = xyz(p), b = xyz(q); return b[2] - a[2] || b[0] + b[1] - a[0] - a[1]; });
+    if (!S.ojo) for (const c of v) { const [a, b, z] = xyz(c), i = X - (g.cx + (a - b) * g.u - g.u), j = Y - (OY + (a + b) * g.m - (z + 1) * g.h); if (i < 0 || i >= 2 * g.u) continue; const o = (i < g.u ? i : 2 * g.u - 1 - i) >> 1; if (j >= g.m - 1 - o && j < g.m + o + g.h) return { c }; }
+    let r = null; for (let a = 0; a < g.n && !r; a++) for (let b = 0; b < g.n && !r; b++) rombo(a, b, S.piso * g.h, (x0, y0, k) => { if (X === x0 && Y >= y0 && Y < y0 + k) r = { a, b }; }); if (r) return r;
+    for (let a = 0; a < g.n && !r; a++) for (let z = 0; z < g.n && !r; z++) for (const f of [celdaD, celdaI]) f(a, z, (x0, y0) => { if (X === x0 && Y >= y0 && Y < y0 + g.h) r = { z }; }); return r || {};
+  }
+  return { H, T, PINTURA, PISO, S, mk, mapa: (n, id, p) => { const a = g; g = { n }; const r = mapa(id, p); g = a; return r; }, monta(c) { cv = c; }, funcion, ancho, mueve, pinta, pon, ensucia, toca, get W() { return W; } };
+})();
+/* Papelillos a pantalla completa (los de «El islote de Gardner», recogidos). */
+const Papelillos = (() => {
+  const c = document.createElement('canvas'); c.className = 'papel'; c.setAttribute('aria-hidden', 'true'); document.body.append(c); const g = c.getContext('2d');
+  const mide = () => { c.width = innerWidth; c.height = innerHeight; }; mide(); addEventListener('resize', mide);
+  const COL = ['#ff4d5e', '#ffd21a', '#18bfd0', '#3f74ff', '#ff8f1f', '#a855f7', '#35c759', '#ffffff', '#ff4d8d']; let v = [], anda = false;
+  const uno = (x, y, vx, vy) => { const s = Math.random() < .17; v.push({ x, y, vx, vy, c: COL[Math.floor(Math.random() * COL.length)], f: Math.random() * 6, w: s ? 3 : 5 + Math.random() * 5, l: s ? 26 + Math.random() * 30 : 6 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .25 }); };
+  function cuadro() {
+    g.clearRect(0, 0, c.width, c.height);
+    v = v.filter((t) => { t.vy += .22; t.vx *= .985; if (t.vy > 3.2) t.vy *= .93; t.f += .17; t.r += t.vr; t.x += t.vx + Math.sin(t.f * .4) * .9; t.y += t.vy;
+      g.save(); g.translate(Math.round(t.x), Math.round(t.y)); g.rotate(t.r); g.fillStyle = t.c; const w = Math.max(1, Math.abs(Math.cos(t.f)) * t.w); g.fillRect(-w / 2, 0, w, t.l); g.restore(); return t.y < c.height + 40; });
+    if (v.length) requestAnimationFrame(cuadro); else { anda = false; g.clearRect(0, 0, c.width, c.height); }
+  }
+  function salva(k) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const w = innerWidth, h = innerHeight; for (let i = 0; i < 90 * k; i++) { uno(0, h, 3 + Math.random() * 10, -(10 + Math.random() * 13)); uno(w, h, -(3 + Math.random() * 10), -(10 + Math.random() * 13)); }
+    if (!anda) { anda = true; requestAnimationFrame(cuadro); }
+  }
+  return { salva, limpia: () => { v = []; } };
+})();
+/* Pantalla y controles. */
+(() => {
+  const $ = (i) => document.getElementById(i), T = Escena.T, PIN = Escena.PINTURA, PISO = Escena.PISO, CLAVE = 'teatro-de-sombras';
+  const GRUPOS = [['Ensayo · 3×3×3', '#ffe0ea', '#ffb3cb', 0, 6], ['Estreno · 4×4×4', '#fff0c2', '#ffd76a', 6, 12], ['Noche de gala · 5×5×5', '#d9f1ff', '#93d6ff', 12, 18], ['Palabras · las tres sombras se leen: izquierda, derecha y suelo', '#e6f8d8', '#a9e58a', 18, 30]];
+  const lee = (k, d) => { try { const v = localStorage.getItem(CLAVE + ':' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+  const graba = (k, v) => { try { localStorage.setItem(CLAVE + ':' + k, JSON.stringify(v)); } catch (e) { /* sin guardado */ } };
+
+  /* ---------- iconos de 11×11 ---------- */
+  const DIB = {
+    des: '...#.......|..##.......|.#######...|########...|.#######...|..##..###..|...#...##..|.......##..|......###..|..######...|..####.....',
+    vac: '....###....|.#########.|.#########.|...........|..#######..|..#.#.#.#..|..#.#.#.#..|..#.#.#.#..|..#.#.#.#..|..#######..|...#####...',
+    ojo: '...........|...#####...|..##...##..|.##.###.##.|##.##.##.##|##.#####.##|.##.###.##.|..##...##..|...#####...|...........|...........',
+    pista: '...#####...|..#######..|.####.####.|.###...###.|.####.####.|..#######..|...#####...|...#####...|...........|...#####...|....###....',
+    son: '.....#...#.|....##.#..#|...###..#.#|######..#.#|######..#.#|######..#.#|######..#.#|...###..#.#|....##.#..#|.....#...#.|...........',
+    mudo: '.....#.....|....##.....|...###.#..#|######..##.|######..##.|######..##.|######.#..#|...###.....|....##.....|.....#.....|...........',
+    ayuda: '...#####...|..##...##..|..##...##..|.......##..|......##...|.....##....|.....##....|...........|.....##....|.....##....|...........'
+  };
+  const hecho = {}; const icono = (n) => { if (!hecho[n]) { const { c, x } = Escena.mk(11, 11); DIB[n].split('|').forEach((f, j) => [...f].forEach((q, i) => { if (q === '#') { x.fillStyle = T; x.fillRect(i, j, 1, 1); } })); hecho[n] = c.toDataURL(); } return `<img class="ico" alt="" src="${hecho[n]}">`; };
+  const rot = (b, i, t) => { b.innerHTML = icono(i) + (t ? `<span>${t}</span>` : ''); };
+
+  /* ---------- partida ---------- */
+  let P = null, e = null, cubos = [], hist = [], piso = 0, ayudado = false, fin = false, afina = 0, paso = null, cursor = 0, C = null;
+  let mudo = lee('mudo', false), logros = lee('logros', {});
+  const S = Escena.S, tres = (n) => '★★★'.slice(0, n);
+  const hoy = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+  const deNivel = (i) => ({ ...NIVELES[i], clave: 'n' + (i + 1), i, nombre: 'Función ' + (i + 1) });
+  const deHoy = () => { const f = new Date(); return { ...Motor.delDia(f, PALABRAS), clave: 'dia ' + hoy(), nombre: 'Función del día · ' + f.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }), dia: f.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }) }; };
+  const deSemilla = (s) => ({ ...Motor.deSemilla(s, PALABRAS), clave: 'azar ' + s, semilla: s, nombre: 'Función al azar' });
+  const xyz = (c) => [c % e.n, Math.floor(c / e.n) % e.n, Math.floor(c / e.n / e.n)], num = (x, y, z) => Motor.num(e.n, x, y, z);
+  const dibujos = () => { const n = (id) => { const t = Motor.FIGURAS[P.n][id][0]; return t[0].toLowerCase() + t.slice(1); }; const t = `${n(P.izq)}, ${n(P.der)} y ${n(P.sue)}`; return t[0].toUpperCase() + t.slice(1); };
+
+  function empezar(p, repetir) {
+    Papelillos.limpia(); Sonido.para(); P = p; e = Motor.escena(p.n, p.der, p.izq, p.sue); cubos = []; hist = []; piso = 0; ayudado = fin = false; afina = 0; paso = null; cursor = 0;
+    C = { d: Escena.mapa(p.n, p.der, 'd'), i: Escena.mapa(p.n, p.izq, 'i'), s: Escena.mapa(p.n, p.sue, 's') };
+    const g = lee('partida', null), vale = (c) => Number.isInteger(c) && e.cabe[c];
+    if (!repetir && g && g.clave === p.clave && Array.isArray(g.cubos) && g.cubos.every(vale) && Array.isArray(g.hist)) { cubos = g.cubos; hist = g.hist; ayudado = !!g.ayudado; afina = g.afina || 0; piso = Math.min(p.n - 1, g.piso || 0); if (!afina && Motor.clavada(e, cubos)) { cubos = []; hist = []; ayudado = false; } }
+    guardar(); Escena.funcion(P, true); montar(); pintar(); niveles();
+    dice(cubos.length ? 'Sigues donde lo dejaste.' : P.i === 0 ? 'Toca una casilla de color del plano y mira las tres sombras que aparecen.' : P.i === 6 ? 'Escenario más grande: cuatro pisos.' : P.i === 18 ? 'Aquí las sombras son letras: pared izquierda, pared derecha y suelo.' : 'Cubre los tres dibujos con los menos cubos que puedas.');
+  }
+  const guardar = () => graba('partida', { clave: P.clave, nivel: P.i, semilla: P.semilla, cubos, hist, ayudado, afina, piso });
+  const dice = (t) => { $('msg').innerHTML = '<span>' + t + '</span>'; };
+
+  /* ---------- plano y pisos ---------- */
+  let cel = [], arr = [], izq = [];
+  function montar() {
+    const n = P.n, pl = $('plano'), ps = $('pisos'); pl.textContent = ps.textContent = ''; pl.style.setProperty('--n', n); cel = []; arr = []; izq = [];
+    const cu = () => { const i = document.createElement('i'); pl.append(i); return i; }; cu().style.background = 'none'; for (let x = 0; x < n; x++) arr.push(cu());
+    for (let y = 0; y < n; y++) { izq.push(cu()); for (let x = 0; x < n; x++) { const b = document.createElement('button'); b.dataset.x = x; b.dataset.y = y; b.tabIndex = -1; pl.append(b); cel.push(b); } }
+    for (let z = n - 1; z >= 0; z--) { const b = document.createElement('button'); b.dataset.z = z; b.style.setProperty('--c', PISO[z][3]); b.style.setProperty('--k', PISO[z][0]); b.onclick = () => { Sonido.toque(); alPiso(z); }; ps.append(b); }
+    medir();
+  }
+  const tinta = (el, k) => { const c = PIN[k]; if (c) { el.style.setProperty('--p', c[3]); el.style.setProperty('--v', c[1]); } };
+  function pintar() {
+    const n = P.n, r = Motor.sombras(n, cubos), hay = new Set(cubos); $('nombre').textContent = P.nombre;
+    let faltan = 0; for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) faltan += (e.d[a][b] && !r.d[a][b]) + (e.i[a][b] && !r.i[a][b]) + (e.s[a][b] && !r.s[a][b]);
+    $('cuenta').innerHTML = `Cubos: ${cubos.length} · <span class="est">★★★</span> con ${P.min}`;
+    $('mandos').hidden = fin; $('gana').hidden = !fin; $('bDes').disabled = !hist.length; $('bVac').disabled = !cubos.length;
+    for (let k = 0; k < n; k++) { const f = (el, si, on, col) => { el.className = si ? on ? 's' : 'f' : ''; tinta(el, col); }; f(arr[k], e.d[piso][k], r.d[piso][k], C.d[piso][k]); f(izq[k], e.i[piso][k], r.i[piso][k], C.i[piso][k]); }
+    cel.forEach((b, q) => { const x = q % n, y = Math.floor(q / n), c = num(x, y, piso), si = e.cabe[c], on = hay.has(c); b.className = (si ? r.s[y][x] ? 's' : '' : 'no') + (on ? ' c' : '') + (paso && paso.ver && paso.c === c ? ' mira' : ''); b.dataset.c = c; tinta(b, C.s[y][x]); const k = PISO[piso]; b.style.setProperty('--k', k[1]); b.style.setProperty('--kc', k[0]); b.style.setProperty('--ko', k[2]); b.tabIndex = q === cursor ? 0 : -1; b.setAttribute('aria-label', `Fila ${y + 1}, columna ${x + 1}: ${on ? 'cubo' : si ? 'libre' : 'no cabe'}`); });
+    [...$('pisos').children].forEach((b) => { const z = +b.dataset.z, k = cubos.filter((c) => xyz(c)[2] === z).length, ok = e.d[z].every((v, x) => !v || r.d[z][x]) && e.i[z].every((v, y) => !v || r.i[z][y]); b.className = z === piso ? 'act' : ''; b.innerHTML = `<span>${ok ? '✓ ' : ''}${z + 1}.º</span><small>${k || ''}</small>`; b.setAttribute('aria-label', `Piso ${z + 1}, ${k} cubo${k === 1 ? '' : 's'}${ok ? ', paredes completas' : ''}`); b.setAttribute('aria-pressed', z === piso); });
+    $('bOjo').classList.toggle('on', S.ojo); S.cubos = cubos; S.piso = piso; S.fin = fin; S.fiesta = fin && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0; S.marca = paso && paso.tipo === 'unico' ? [paso.pared, paso.a, paso.b] : null; if (S.foco !== null) S.foco = null; Escena.mueve();
+    return faltan;
+  }
+  function alPiso(z) { if (fin || z < 0 || z >= P.n || z === piso) return; piso = z; guardar(); pintar(); }
+
+  function tocar(c) {
+    if (fin) return; const [x, y, z] = xyz(c);
+    if (!e.cabe[c]) { const l = [], d = []; if (!e.d[z][x]) { l.push(['d', z, x]); d.push('la pared derecha'); } if (!e.i[z][y]) { l.push(['i', z, y]); d.push('la pared izquierda'); } if (!e.s[y][x]) { l.push(['s', y, x]); d.push('el suelo'); } Sonido.no(); Escena.ensucia(l); dice(`Ahí no cabe: el cubo mancharía ${d.length > 1 ? d.slice(0, -1).join(', ') + ' y ' + d[d.length - 1] : d[0]}.`); return; }
+    paso = null; const pos = cubos.indexOf(c); hist.push(c); if (hist.length > 400) hist.shift();
+    if (pos >= 0) { cubos = cubos.filter((q) => q !== c); Sonido.quita(); }
+    else { const r = Motor.sombras(P.n, cubos), g = []; if (!r.d[z][x]) g.push(x + z); if (!r.i[z][y]) g.push(y + z); if (!r.s[y][x]) g.push(x + y); cubos = [...cubos, c]; Sonido.pon(g); nuevas = g.length; }
+    guardar(); const faltan = pintar(); if (pos < 0) Escena.pon(c);
+    if (!faltan && (!afina || cubos.length < afina)) { ganar(); return; }
+    const f = !faltan ? `Las tres sombras siguen ahí, con ${cubos.length} cubos. Descuelga lo que sobre.` : `Falta${faltan === 1 ? '' : 'n'} ${faltan} sombra${faltan === 1 ? '' : 's'}.`;
+    dice(!faltan ? f : pos >= 0 ? 'Cubo descolgado. ' + f : (['Ese cubo no da ninguna sombra nueva. ', 'Una sombra nueva. ', 'Dos sombras nuevas. ', '¡Tres sombras nuevas! '][nuevas]) + (cubos.length === 1 && P.i === 0 ? 'Prueba con otro piso, a la izquierda del plano.' : f));
+  }
+  let nuevas = 0;
+  function deshacer() { if (!hist.length || fin) return; const q = hist.pop(); if (Array.isArray(q)) cubos = q; else cubos = cubos.includes(q) ? cubos.filter((c) => c !== q) : [...cubos, q]; paso = null; if (!Array.isArray(q)) piso = xyz(q)[2]; guardar(); Sonido.toque(); const f = pintar(); dice(`Deshecho. ${f ? `Faltan ${f} sombras.` : 'Las tres sombras están completas.'}`); }
+  function vaciar() { if (!cubos.length || fin) return; hist.push(cubos); cubos = []; paso = null; guardar(); Sonido.quita(); pintar(); dice('Escenario vacío. Con <b>Deshacer</b> vuelven los cubos.'); }
+
+  /* ---------- pista ---------- */
+  function pista() {
+    if (fin) return; ayudado = true; guardar(); const en = (c) => { const z = xyz(c)[2]; return `en el <b>piso ${z + 1}</b>`; };
+    if (paso && !paso.ver) { paso.ver = true; piso = xyz(paso.c)[2]; pintar(); dice(paso.tipo === 'sobra' ? 'Es este: descuélgalo.' : 'Cuélgalo en la casilla marcada.'); return; }
+    const q = Motor.pista(e, cubos, P.min); paso = null;
+    if (q.tipo === 'lejos') { pintar(); dice('Con tantos cubos no veo claro el siguiente paso. Descuelga alguno y vuelve a pedirme pista.'); return; }
+    if (q.tipo === 'lista') { pintar(); dice('Ya están todos.'); return; } paso = q; pintar();
+    const donde = { d: 'de la pared derecha', i: 'de la pared izquierda', s: 'del suelo' };
+    dice(q.tipo === 'unico' ? `La casilla marcada ${donde[q.pared]} solo la puede cubrir un cubo, y va ${en(q.c)}. Otra pista te lo enseña.` : q.tipo === 'sobra' ? `Con estos cubos ya no sale con ${P.min}: sobra uno ${en(q.c)}. Otra pista te lo enseña.` : `Hay una solución con un cubo más ${en(q.c)}. Otra pista te lo enseña.`);
+  }
+
+  /* ---------- ganar ---------- */
+  function ganar() {
+    const k = cubos.length, de = k - P.min, nota = de === 0 ? 3 : de <= (P.n === 3 ? 1 : 2) ? 2 : 1, est = Math.min(nota, ayudado ? 2 : 3), ant = logros[P.clave] || {}; fin = true; paso = null;
+    logros[P.clave] = { c: Math.min(ant.c || 999, k), e: Math.max(ant.e || 0, est) }; graba('logros', logros); graba('partida', null); S.ojo = false; pintar(); niveles();
+    const g = $('gana'), sig = P.i !== undefined && P.i + 1 < NIVELES.length;
+    g.innerHTML = `<h3>${de ? '¡Tres sombras!' : '¡Clavadas!'}</h3><p class="estrellas" role="img" aria-label="${est} de 3 estrellas">${tres(est)}<i>${tres(3 - est)}</i></p><p>${P.palabra ? `Se lee «${P.palabra}»` : dibujos()}</p><p>${k} cubos${de ? `. Se puede con ${P.min}` : ', los justos'}.${!de && ayudado ? ' Con pistas.' : ''}</p><div class="bot"></div>`;
+    const bot = g.querySelector('.bot'), pon = (id, t, f) => { const b = document.createElement('button'); b.className = 'px'; b.id = id; b.textContent = t; b.onclick = f; bot.append(b); };
+    if (de) pon('bAfina', 'Quitar cubos', () => { fin = false; afina = k; guardar(); Sonido.para(); pintar(); dice(`Tienes las tres sombras con ${k} cubos. Se puede con ${P.min}: descuelga y cambia lo que quieras.`); });
+    if (sig) pon('bSig', 'Siguiente', () => empezar(deNivel(P.i + 1))); else pon('bSig', 'Otra al azar', alAzar);
+    if (!de) pon('bOtra', 'Repetir', () => empezar(P, true)); pon('bComp', 'Compartir', compartir);
+    Sonido.gana(est); Papelillos.salva(de ? .5 : 1.2); const p = P; setTimeout(() => { if (P === p && fin) S.fiesta = 0; }, 4200);
+  }
+  async function compartir() {
+    const k = cubos.length, u = new URL(location.href.split(/[?#]/)[0]); if (P.semilla) u.searchParams.set('c', P.semilla); else if (P.i !== undefined) u.searchParams.set('n', P.i + 1); else u.searchParams.set('dia', '');
+    const t = `El teatro de las tres sombras · ${P.nombre}\n${k} cubos ${tres((logros[P.clave] || {}).e || 1)}\n¿Sabrás colgarla con menos?`.replace('¿Sabrás colgarla con menos?', k === P.min ? '¿Sabrás colgarla tú?' : '¿Sabrás colgarla con menos?'), enlace = u.href.replace('dia=', 'dia');
+    try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text: t, url: enlace }); else { await navigator.clipboard.writeText(t + '\n' + enlace); $('bComp').textContent = '¡Copiado!'; } } catch (x) { if (x.name !== 'AbortError') $('bComp').textContent = 'No se ha podido'; }
+  }
+
+  /* ---------- lista de funciones ---------- */
+  function niveles() {
+    const s = $('niveles'); s.innerHTML = '<div class="grupos"></div><div class="extra"><button id="bDia" class="px"></button><button id="bAzar" class="px">Otra al azar</button></div>'; const g = s.firstChild;
+    GRUPOS.forEach(([t, c, k, a, b]) => { const d = document.createElement('section'); d.className = 'grupo' + (b - a > 6 ? ' ancho' : ''); d.style.setProperty('--c', c); d.style.setProperty('--k', k); d.innerHTML = `<h3>${t}</h3><div></div>`;
+      for (let i = a; i < b; i++) { const l = logros['n' + (i + 1)], q = document.createElement('button'); q.textContent = i + 1; q.dataset.n = i + 1; q.dataset.e = l ? tres(l.e) : ''; q.className = (P.i === i ? 'act ' : '') + (l ? 'ok' : ''); q.setAttribute('aria-label', `Función ${i + 1}${l ? `, ${l.e} de 3 estrellas` : ''}`); q.onclick = () => { empezar(deNivel(i)); arriba(); }; d.lastChild.append(q); }
+      g.append(d); });
+    const h = logros['dia ' + hoy()]; $('bDia').textContent = 'Función del día' + (h ? ' ' + tres(h.e) : ''); $('bDia').onclick = () => { empezar(deHoy()); arriba(); }; $('bAzar').onclick = alAzar;
+  }
+  const arriba = () => document.querySelector('header').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  function alAzar() { empezar(deSemilla(1 + Math.floor(Math.random() * 999999))); arriba(); }
+
+  /* ---------- medidas ---------- */
+  function medir() {
+    const cv = $('escena'), w = cv.parentElement.clientWidth, col = getComputedStyle(document.querySelector('.arriba')).display === 'grid'; if (!w) return;
+    let h = col ? Math.min(innerHeight * .74, w * Escena.H / 300) : Math.min(innerHeight * .365, 400), W = Math.max(264, Math.min(460, w * Escena.H / h)); h = w * Escena.H / W; cv.style.height = h + 'px'; Escena.ancho(W);
+    if (P) { const o = document.querySelector('.obra').clientWidth || $('juego').clientWidth - 24, n = P.n, libre = o - (innerWidth <= 560 ? 62 + 8 : 74 + 10) - 20 - 3 * n; $('plano').style.setProperty('--l', Math.max(30, Math.min(libre / n, (col ? Math.min(300, innerHeight * .46) : Math.max(190, Math.min(260, innerHeight * .27))) / n, 66)) + 'px'); }
+  }
+  let ancho = ''; new ResizeObserver(() => { const q = innerWidth + 'x' + Math.round(innerHeight / 90) + 'x' + $('escena').parentElement.clientWidth; if (q !== ancho) { ancho = q; medir(); } }).observe(document.body); addEventListener('resize', () => medir());
+
+  /* ---------- dedo, ratón y teclado ---------- */
+  $('plano').addEventListener('click', (v) => { const b = v.target.closest('button'); if (!b) return; cursor = cel.indexOf(b); tocar(+b.dataset.c); });
+  $('plano').addEventListener('pointerover', (v) => { const b = v.target.closest('button'); if (v.pointerType === 'mouse' && b && !fin) { const c = +b.dataset.c; S.foco = e.cabe[c] ? c : null; Escena.mueve(); } });
+  $('plano').addEventListener('pointerleave', () => { if (S.foco !== null) { S.foco = null; Escena.mueve(); } });
+  const punto = (v) => { const r = $('escena').getBoundingClientRect(); return Escena.toca(Math.floor((v.clientX - r.left) * Escena.W / r.width), Math.floor((v.clientY - r.top) * Escena.H / r.height)); };
+  $('escena').addEventListener('click', (v) => { if (fin) return; const q = punto(v); if (q.c !== undefined) { const z = xyz(q.c)[2]; if (z !== piso) { Sonido.toque(); alPiso(z); dice(`Piso ${z + 1}.`); } else tocar(q.c); } else if (q.a !== undefined) tocar(num(q.a, q.b, piso)); else if (q.z !== undefined) { Sonido.toque(); alPiso(q.z); } });
+  $('escena').addEventListener('pointermove', (v) => { if (v.pointerType !== 'mouse' || fin) return; const q = punto(v), c = q.a !== undefined && e.cabe[num(q.a, q.b, piso)] ? num(q.a, q.b, piso) : null; if (c !== S.foco) { S.foco = c; Escena.mueve(); } });
+  $('escena').addEventListener('pointerleave', () => { if (S.foco !== null) { S.foco = null; Escena.mueve(); } });
+  addEventListener('keydown', (v) => {
+    if ($('ayuda').open || !P) return; const z = v.key; if ((v.ctrlKey || v.metaKey) && z.toLowerCase() === 'z') { v.preventDefault(); deshacer(); return; } if (v.ctrlKey || v.metaKey || v.altKey || fin) return;
+    const f = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[z];
+    if (f) { v.preventDefault(); const n = P.n, dentro = $('plano').contains(document.activeElement); if (dentro) { const x = Math.max(0, Math.min(n - 1, cursor % n + f[0])), y = Math.max(0, Math.min(n - 1, Math.floor(cursor / n) + f[1])); cursor = y * n + x; } cel.forEach((b, i) => { b.tabIndex = i === cursor ? 0 : -1; }); cel[cursor].focus({ preventScroll: true }); const c = +cel[cursor].dataset.c; S.foco = e.cabe[c] ? c : null; Escena.mueve(); }
+    else if (z === 'PageUp' || z === 'PageDown') { v.preventDefault(); alPiso(piso + (z === 'PageUp' ? 1 : -1)); }
+  });
+
+  /* ---------- botones ---------- */
+  rot($('bDes'), 'des', 'Deshacer'); rot($('bVac'), 'vac', 'Vaciar'); rot($('bOjo'), 'ojo', 'Ver sombras'); rot($('bPista'), 'pista', 'Pista'); rot($('bAyuda'), 'ayuda'); $('bAyuda').style.setProperty('--f', '#d9c9ff');
+  const util = () => { rot($('bSon'), mudo ? 'mudo' : 'son'); $('bSon').setAttribute('aria-label', mudo ? 'Sonido apagado' : 'Sonido encendido'); $('bSon').title = mudo ? 'Sonido: apagado' : 'Sonido: encendido'; $('bSon').style.setProperty('--f', mudo ? '#ffb3b3' : '#c8f7cf'); };
+  $('bDes').onclick = deshacer; $('bVac').onclick = vaciar; $('bPista').onclick = pista; $('bOjo').onclick = () => { S.ojo = !S.ojo; Sonido.toque(); pintar(); };
+  $('bSon').onclick = () => { mudo = !mudo; graba('mudo', mudo); Sonido.silencia(mudo); util(); }; $('bAyuda').onclick = () => { $('ayuda').showModal(); $('ayuda').scrollTop = 0; };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) Sonido.para(); });
+  const ARCO = ['R', 'N', 'Y', 'V', 'C', 'A', 'P'].map((k) => PIN[k][1]); let nl = 0; $('titulo').innerHTML = 'EL TEATRO DE LAS TRES SOMBRAS'.split(' ').map((p) => '<span aria-hidden="true">' + [...p].map((l) => `<b style="color:${ARCO[nl++ % 7]}">${l}</b>`).join('') + '</span>').join('');
+
+  window.__teatro = { get P() { return P; }, get cubos() { return cubos; }, get piso() { return piso; }, get fin() { return fin; }, get hist() { return hist; }, get paso() { return paso; }, empezar, deNivel, deSemilla, deHoy };
+  Sonido.silencia(mudo); util(); Escena.monta($('escena'));
+  const q = new URLSearchParams(location.search), g = lee('partida', null), n = +q.get('n'), c = +q.get('c'); let p = null;
+  if (n >= 1 && n <= NIVELES.length) p = deNivel(n - 1); else if (Number.isInteger(c) && c > 0 && c < 1e6) p = deSemilla(c); else if (q.has('dia')) p = deHoy();
+  else if (g && g.nivel !== undefined && NIVELES[g.nivel]) p = deNivel(g.nivel); else if (g && g.semilla) p = deSemilla(g.semilla); else if (g && g.clave === 'dia ' + hoy()) p = deHoy();
+  if (!p) { const i = NIVELES.findIndex((_, j) => !logros['n' + (j + 1)]); p = deNivel(i < 0 ? 0 : i); }
+  empezar(p);
+})();
+</script>
+</body>
+</html>
