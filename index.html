@@ -83,18 +83,35 @@ h1 b{font-weight:400;-webkit-text-stroke:.34em var(--t);paint-order:stroke fill}
 .extra{display:flex;gap:10px;margin-top:14px}
 .extra button{flex:1;min-height:50px;line-height:1.15}
 #bDia{--f:#ffb3d1}#bAzar{--f:#c9b8ff}
-dialog{margin:auto;border:4px solid var(--t);padding:18px;width:min(94vw,520px);color:var(--t);background:#fff;max-height:92vh}
-dialog::backdrop{background:rgba(43,27,77,.45)}
-dialog h2:focus{outline:none}
-dialog h2{font-size:22px;font-weight:900;margin-bottom:8px}
-dialog ol{padding-left:22px;display:grid;gap:8px;line-height:1.4}
-dialog p{margin-top:10px;line-height:1.4}
-dialog form{text-align:center;margin-top:14px}
-dialog .px{--f:#ffd21a;padding:10px 22px}
+#bAyuda{--f:#ffd21a;width:auto;padding:0 12px 0 9px;display:flex;align-items:center;gap:7px;font-size:15px;white-space:nowrap}
+.como summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+.como summary::-webkit-details-marker{display:none}
+.como summary::before{content:"";border:9px solid transparent;border-left:12px solid var(--rosa);border-right:0;transition:transform .15s}
+.como[open] summary::before{transform:rotate(90deg)}
+.como h2{font-size:20px;font-weight:900;line-height:1.2}
+.como h3{font-size:16px;font-weight:900;margin:18px 0 8px}
+.como p,.como li{line-height:1.42;max-width:78ch}
+.como>p{margin-top:10px}
+.como ol,.como ul{padding-left:22px;display:grid;gap:8px}
+.como [data-ico] .ico{display:inline-block;width:19px;height:19px;vertical-align:-4px;margin-right:5px}
+.demo{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;background:#f4f0ff;padding:12px}
+.foto{flex:1 1 280px;max-width:440px}
+.foto canvas{display:block;width:100%;image-rendering:pixelated;border:3px solid var(--t)}
+.lado{flex:1 1 280px}
+.mini{position:relative;width:max-content;margin:0 auto;padding:22px 0 0 22px}
+.mini .plano{--l:42px}
+.mini b{position:absolute;font-size:13px;font-weight:800;line-height:1;color:#5b4b80;white-space:nowrap}
+.mini .ar{top:3px;left:45px}
+.mini .iz{left:3px;top:45px;writing-mode:vertical-rl;transform:rotate(180deg)}
+#cuento{min-height:4.3em;margin:12px auto 8px;text-align:center;text-wrap:balance}
+.pasos{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#bPaso{--f:#9bf0a6}
+#bJugar{--f:#ffd21a;display:block;margin:18px auto 6px;padding:11px 26px;font-size:17px}
+.msg button{text-decoration:underline;text-underline-offset:3px;color:#c2185b;padding:4px 2px}
 .leyenda{display:flex;flex-wrap:wrap;gap:4px}
 .leyenda span{padding:2px 9px;font-weight:900;border:2px solid var(--t)}
 .papel{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
-@media (max-width:560px){body{padding:10px 8px 30px}.tarjeta{padding:8px;margin-top:12px}.rotulo{margin-bottom:6px}.msg{font-size:15px}header{margin-bottom:8px}.grupos{grid-template-columns:1fr;gap:10px}.grupo.ancho div{grid-template-columns:repeat(6,1fr)}.obra{gap:8px}.pisos{width:62px}.utiles{gap:6px}.rotulo h2{font-size:16px}.rotulo p{font-size:14px}}
+@media (max-width:560px){.utiles{gap:6px}header{gap:6px}h1{gap:.1em .6em}#bAyuda{white-space:normal;width:68px;padding:0 4px;font-size:13.5px;line-height:1.05;justify-content:center}#bAyuda .ico{display:none}h1{min-width:0}.demo{padding:10px 8px}body{padding:10px 8px 30px}.tarjeta{padding:8px;margin-top:12px}.rotulo{margin-bottom:6px}.msg{font-size:15px}header{margin-bottom:8px}.grupos{grid-template-columns:1fr;gap:10px}.grupo.ancho div{grid-template-columns:repeat(6,1fr)}.obra{gap:8px}.pisos{width:62px}.utiles{gap:6px}.rotulo h2{font-size:16px}.rotulo p{font-size:14px}}
 
 @media (min-width:900px){header,main{width:min(100%,1120px)}.arriba{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:14px;align-items:start}.arriba .tarjeta{margin-top:4px}.grupos{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:899px) and (orientation:landscape){.arriba{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.arriba .tarjeta{margin-top:4px}}
@@ -105,7 +122,7 @@ dialog .px{--f:#ffd21a;padding:10px 22px}
   <h1 id="titulo" aria-label="El teatro de las tres sombras"></h1>
   <div class="utiles">
     <button id="bSon" class="px chico"></button>
-    <button id="bAyuda" class="px chico" aria-label="Cómo se juega" title="Cómo se juega"></button>
+    <button id="bAyuda" class="px chico"></button>
   </div>
 </header>
 <main>
@@ -124,22 +141,49 @@ dialog .px{--f:#ffd21a;padding:10px 22px}
       <div id="gana" class="gana" hidden></div>
     </section>
   </div>
+  <details class="tarjeta como" id="como">
+    <summary><h2>Cómo se juega</h2></summary>
+    <p>Cuelgas cubos en el aire de un teatro. Cada cubo da tres sombras a la vez: una en la pared izquierda, otra en la derecha y otra en el suelo. Con ellas hay que pintar tres dibujos.</p>
+    <h3>Un ejemplo, cubo a cubo</h3>
+    <div class="demo">
+      <div class="foto" id="foto"></div>
+      <div class="lado">
+        <div class="mini" aria-hidden="true"><b class="ar">pared derecha</b><b class="iz">pared izquierda</b><div class="plano" id="miniplano" inert></div></div>
+        <p id="cuento" aria-live="polite"></p>
+        <div class="pasos"><button id="bPaso" class="px">Colgar un cubo</button><button id="bOtraVez" class="px">Desde el principio</button></div>
+      </div>
+    </div>
+    <h3>Paso a paso</h3>
+    <ol>
+      <li><b>Elige un piso</b> con los botones de colores. El 1.º es el de abajo.</li>
+      <li><b>Toca una casilla del plano</b>, que es ese piso visto desde arriba. Ahí se cuelga un cubo. Si la tocas otra vez, se descuelga.</li>
+      <li><b>Mira los colores.</b> Pálido: esa sombra falta. Fuerte: ya está. En las casillas rayadas no cabe un cubo, porque mancharía algún dibujo.</li>
+      <li><b>Completa los tres dibujos.</b> El juego te avisa en cuanto están.</li>
+      <li><b>Gasta pocos cubos.</b> Lo mejor es que cada cubo dé tres sombras nuevas. Arriba ves con cuántos se puede.</li>
+    </ol>
+    <h3>Cómo se lee el plano</h3>
+    <ul>
+      <li>La <b>fila de cuadritos de arriba</b> es lo que ese piso pinta en la pared derecha.</li>
+      <li>La <b>columna de cuadritos de la izquierda</b> es lo que pinta en la pared izquierda.</li>
+      <li>El <b>color de las casillas</b> es el dibujo del suelo.</li>
+    </ul>
+    <h3>Si te atascas</h3>
+    <ul>
+      <li><b><i data-ico="pista"></i>Pista</b> te dice en qué piso va un cubo, o cuál sobra. Si la pulsas otra vez, te lo señala.</li>
+      <li><b><i data-ico="ojo"></i>Ver sombras</b> deja los cubos transparentes para ver bien los dibujos.</li>
+      <li><b><i data-ico="des"></i>Deshacer</b> vuelve un paso atrás.</li>
+    </ul>
+    <h3>Y además</h3>
+    <ul>
+      <li><b class="est">★★★</b> con los cubos justos y sin pistas; <b class="est">★★</b> si te sobran uno o dos (uno en el escenario pequeño); <b class="est">★</b> con cualquier otra figura que dé las tres sombras.</li>
+      <li>También puedes tocar el escenario: un cubo te lleva a su piso, y la plancha de color sirve para colgar y descolgar.</li>
+      <li>Con teclado: flechas, espacio, y AvPág o RePág para cambiar de piso.</li>
+    </ul>
+    <p class="fino">La idea de una figura con tres sombras distintas la hizo famosa la cubierta de «Gödel, Escher, Bach», de Douglas Hofstadter.</p>
+    <button id="bJugar" class="px">¡A jugar!</button>
+  </details>
   <section class="tarjeta" id="niveles" aria-label="Funciones"></section>
 </main>
-<dialog id="ayuda">
-  <h2 tabindex="-1" autofocus>Cómo se juega</h2>
-  <ol>
-    <li><b>Cuelga cubos en el aire.</b> Cada cubo da tres sombras a la vez: una en la pared derecha, otra en la izquierda y otra en el suelo.</li>
-    <li><b>Forma los tres dibujos.</b> Hay que cubrir todas las casillas de color, sin manchar ninguna otra.</li>
-    <li><b>Gasta pocos cubos.</b> Lo mejor es que cada cubo dé tres sombras nuevas.</li>
-  </ol>
-  <p><b>El plano</b> es el piso elegido visto desde arriba. La fila de cuadritos de encima es lo que ese piso pinta en la pared derecha; la columna de la izquierda, lo que pinta en la pared izquierda. El color de cada casilla es el dibujo del suelo.</p>
-  <p>Un color pálido es una sombra que falta; uno fuerte, una que ya está. En las casillas rayadas no cabe un cubo: mancharía algún dibujo.</p>
-  <p><b class="est">★★★</b> con los cubos justos y sin pistas, <b class="est">★★</b> si te sobran uno o dos (uno en el escenario pequeño), <b class="est">★</b> con cualquier otra figura que dé las tres sombras.</p>
-  <p>También puedes tocar el escenario: un cubo te lleva a su piso y la plancha de color sirve para colgar y descolgar. Con teclado: flechas, espacio y AvPág o RePág para cambiar de piso.</p>
-  <p class="fino">La idea de una figura con tres sombras distintas la hizo famosa la cubierta de «Gödel, Escher, Bach», de Douglas Hofstadter.</p>
-  <form method="dialog"><button class="px">Entendido</button></form>
-</dialog>
 <script>
 /* Las figuras que se proyectan. Un punto es hueco; una letra, un color de PINTURA. Todas llenan su cuadro: ninguna fila ni columna vacía. */
 const FIGURAS = {
@@ -443,6 +487,12 @@ const Escena = (() => {
   function ancho(w) { w = Math.max(264, Math.min(460, Math.round(w / 2) * 2)); if (w === W && x) return; W = w; prepara(); mueve(); }
   function pon(c) { if (!quieto()) { const t = performance.now(); cae = { c, t }; haces.push({ c, t }); } mueve(); }
   function ensucia(l) { mancha = { t: performance.now(), l }; mueve(); }
+  /* foto fija de otra figura, sin tocar la partida. ultimo: el cubo recién colgado, con sus tres haces (o null) */
+  function foto(niv, cubos, w, piso, ultimo, fin) {
+    const antes = [cv, x, fondo, delante, g, L, sprites, W, haces, cae, mancha, telon], s = { ...S }, c = document.createElement('canvas');
+    cv = c; W = w; L = { ...niv }; haces = ultimo === null ? [] : [{ c: ultimo, t: 0 }]; cae = mancha = null; telon = 0; Object.assign(S, { cubos, piso, ojo: false, foco: null, marca: null, fin, fiesta: 0 }); prepara(); pinta(330);
+    [cv, x, fondo, delante, g, L, sprites, W, haces, cae, mancha, telon] = antes; Object.assign(S, s); return c;
+  }
   /* qué hay en un punto de la escena: {c} un cubo, {a, b} una casilla del piso elegido, {z} una fila de pared */
   function toca(X, Y) {
     const v = S.cubos.slice().sort((p, q) => { const a = xyz(p), b = xyz(q); return b[2] - a[2] || b[0] + b[1] - a[0] - a[1]; });
@@ -450,7 +500,7 @@ const Escena = (() => {
     let r = null; for (let a = 0; a < g.n && !r; a++) for (let b = 0; b < g.n && !r; b++) rombo(a, b, S.piso * g.h, (x0, y0, k) => { if (X === x0 && Y >= y0 && Y < y0 + k) r = { a, b }; }); if (r) return r;
     for (let a = 0; a < g.n && !r; a++) for (let z = 0; z < g.n && !r; z++) for (const f of [celdaD, celdaI]) f(a, z, (x0, y0) => { if (X === x0 && Y >= y0 && Y < y0 + g.h) r = { z }; }); return r || {};
   }
-  return { H, T, PINTURA, PISO, S, mk, mapa: (n, id, p) => { const a = g; g = { n }; const r = mapa(id, p); g = a; return r; }, monta(c) { cv = c; }, funcion, ancho, mueve, pinta, pon, ensucia, toca, get W() { return W; } };
+  return { H, T, PINTURA, PISO, S, mk, mapa: (n, id, p) => { const a = g; g = { n }; const r = mapa(id, p); g = a; return r; }, monta(c) { cv = c; }, funcion, ancho, mueve, pinta, pon, ensucia, toca, foto, get W() { return W; } };
 })();
 /* Papelillos a pantalla completa (los de «El islote de Gardner», recogidos). */
 const Papelillos = (() => {
@@ -508,7 +558,7 @@ const Papelillos = (() => {
     const g = lee('partida', null), vale = (c) => Number.isInteger(c) && e.cabe[c];
     if (!repetir && g && g.clave === p.clave && Array.isArray(g.cubos) && g.cubos.every(vale) && Array.isArray(g.hist)) { cubos = g.cubos; hist = g.hist; ayudado = !!g.ayudado; afina = g.afina || 0; piso = Math.min(p.n - 1, g.piso || 0); if (!afina && Motor.clavada(e, cubos)) { cubos = []; hist = []; ayudado = false; } }
     guardar(); Escena.funcion(P, true); montar(); pintar(); niveles();
-    dice(cubos.length ? 'Sigues donde lo dejaste.' : P.i === 0 ? 'Toca una casilla de color del plano y mira las tres sombras que aparecen.' : P.i === 6 ? 'Escenario más grande: cuatro pisos.' : P.i === 18 ? 'Aquí las sombras son letras: pared izquierda, pared derecha y suelo.' : 'Cubre los tres dibujos con los menos cubos que puedas.');
+    dice(cubos.length ? 'Sigues donde lo dejaste.' : !Object.keys(logros).length ? '¿Primera vez? Mira <button data-como>Cómo se juega</button> o toca una casilla de color.' : P.i === 0 ? 'Toca una casilla de color del plano y mira las tres sombras que aparecen.' : P.i === 6 ? 'Escenario más grande: cuatro pisos.' : P.i === 18 ? 'Aquí las sombras son letras: pared izquierda, pared derecha y suelo.' : 'Cubre los tres dibujos con los menos cubos que puedas.');
   }
   const guardar = () => graba('partida', { clave: P.clave, nivel: P.i, semilla: P.semilla, cubos, hist, ayudado, afina, piso });
   const dice = (t) => { $('msg').innerHTML = '<span>' + t + '</span>'; };
@@ -523,13 +573,18 @@ const Papelillos = (() => {
     medir();
   }
   const tinta = (el, k) => { const c = PIN[k]; if (c) { el.style.setProperty('--p', c[3]); el.style.setProperty('--v', c[1]); } };
+  function rellena(q, arr, izq, cel, mira) {
+    const n = q.n, z = q.piso, r = Motor.sombras(n, q.cubos), hay = new Set(q.cubos), p = PISO[z], f = (el, si, on, col) => { el.className = si ? on ? 's' : 'f' : ''; tinta(el, col); };
+    for (let k = 0; k < n; k++) { f(arr[k], q.e.d[z][k], r.d[z][k], q.C.d[z][k]); f(izq[k], q.e.i[z][k], r.i[z][k], q.C.i[z][k]); }
+    cel.forEach((b, j) => { const x = j % n, y = Math.floor(j / n), c = Motor.num(n, x, y, z), si = q.e.cabe[c]; b.className = (si ? r.s[y][x] ? 's' : '' : 'no') + (hay.has(c) ? ' c' : '') + (mira === c ? ' mira' : ''); tinta(b, q.C.s[y][x]); b.style.setProperty('--k', p[1]); b.style.setProperty('--kc', p[0]); b.style.setProperty('--ko', p[2]); });
+  }
   function pintar() {
     const n = P.n, r = Motor.sombras(n, cubos), hay = new Set(cubos); $('nombre').textContent = P.nombre;
     let faltan = 0; for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) faltan += (e.d[a][b] && !r.d[a][b]) + (e.i[a][b] && !r.i[a][b]) + (e.s[a][b] && !r.s[a][b]);
     $('cuenta').innerHTML = `Cubos: ${cubos.length} · <span class="est">★★★</span> con ${P.min}`;
     $('mandos').hidden = fin; $('gana').hidden = !fin; $('bDes').disabled = !hist.length; $('bVac').disabled = !cubos.length;
-    for (let k = 0; k < n; k++) { const f = (el, si, on, col) => { el.className = si ? on ? 's' : 'f' : ''; tinta(el, col); }; f(arr[k], e.d[piso][k], r.d[piso][k], C.d[piso][k]); f(izq[k], e.i[piso][k], r.i[piso][k], C.i[piso][k]); }
-    cel.forEach((b, q) => { const x = q % n, y = Math.floor(q / n), c = num(x, y, piso), si = e.cabe[c], on = hay.has(c); b.className = (si ? r.s[y][x] ? 's' : '' : 'no') + (on ? ' c' : '') + (paso && paso.ver && paso.c === c ? ' mira' : ''); b.dataset.c = c; tinta(b, C.s[y][x]); const k = PISO[piso]; b.style.setProperty('--k', k[1]); b.style.setProperty('--kc', k[0]); b.style.setProperty('--ko', k[2]); b.tabIndex = q === cursor ? 0 : -1; b.setAttribute('aria-label', `Fila ${y + 1}, columna ${x + 1}: ${on ? 'cubo' : si ? 'libre' : 'no cabe'}`); });
+    rellena({ n, e, C, cubos, piso }, arr, izq, cel, paso && paso.ver ? paso.c : -1);
+    cel.forEach((b, q) => { const x = q % n, y = Math.floor(q / n), c = num(x, y, piso); b.dataset.c = c; b.tabIndex = q === cursor ? 0 : -1; b.setAttribute('aria-label', `Fila ${y + 1}, columna ${x + 1}: ${hay.has(c) ? 'cubo' : e.cabe[c] ? 'libre' : 'no cabe'}`); });
     [...$('pisos').children].forEach((b) => { const z = +b.dataset.z, k = cubos.filter((c) => xyz(c)[2] === z).length, ok = e.d[z].every((v, x) => !v || r.d[z][x]) && e.i[z].every((v, y) => !v || r.i[z][y]); b.className = z === piso ? 'act' : ''; b.innerHTML = `<span>${ok ? '✓ ' : ''}${z + 1}.º</span><small>${k || ''}</small>`; b.setAttribute('aria-label', `Piso ${z + 1}, ${k} cubo${k === 1 ? '' : 's'}${ok ? ', paredes completas' : ''}`); b.setAttribute('aria-pressed', z === piso); });
     $('bOjo').classList.toggle('on', S.ojo); S.cubos = cubos; S.piso = piso; S.fin = fin; S.fiesta = fin && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0; S.marca = paso && paso.tipo === 'unico' ? [paso.pared, paso.a, paso.b] : null; if (S.foco !== null) S.foco = null; Escena.mueve();
     return faltan;
@@ -591,6 +646,21 @@ const Papelillos = (() => {
   const arriba = () => document.querySelector('header').scrollIntoView({ block: 'start', behavior: 'smooth' });
   function alAzar() { empezar(deSemilla(1 + Math.floor(Math.random() * 999999))); arriba(); }
 
+  /* ---------- «Cómo se juega»: el ejemplo cubo a cubo ---------- */
+  const EJ = { n: 3, der: 'cruz', izq: 'uve', sue: 'ese' }, D = { n: 3, e: Motor.escena(3, EJ.der, EJ.izq, EJ.sue), C: { d: Escena.mapa(3, EJ.der, 'd'), i: Escena.mapa(3, EJ.izq, 'i'), s: Escena.mapa(3, EJ.sue, 's') }, cubos: [], piso: 0 }, mini = { arr: [], izq: [], cel: [] };
+  const nuevasDe = (l, c) => { const r = Motor.sombras(3, l), x = c % 3, y = Math.floor(c / 3) % 3, z = Math.floor(c / 9), g = []; if (!r.i[z][y]) g.push(y + z); if (!r.d[z][x]) g.push(x + z); if (!r.s[y][x]) g.push(x + y); return g; };
+  /* de abajo arriba, y primero los que más sombras dan */
+  const ORDEN = (() => { const q = Motor.minimo(D.e).una.slice(), l = []; while (q.length) { q.sort((a, b) => nuevasDe(l, b).length - nuevasDe(l, a).length || a - b); l.push(q.shift()); } return l; })();
+  function pintarEjemplo() {
+    if (!$('como').open) return; const m = $('miniplano');
+    if (!m.firstChild) { m.style.setProperty('--n', 3); m.append(document.createElement('span')); const cu = (l, t) => { const q = document.createElement(t); m.append(q); l.push(q); }; for (let k = 0; k < 3; k++) cu(mini.arr, 'i'); for (let y = 0; y < 3; y++) { cu(mini.izq, 'i'); for (let k = 0; k < 3; k++) cu(mini.cel, 'button'); } }
+    const k = D.cubos.length, u = k ? D.cubos[k - 1] : null, fin = k === ORDEN.length; D.piso = u === null ? 0 : Math.floor(u / 9); rellena(D, mini.arr, mini.izq, mini.cel, u === null ? -1 : u);
+    $('foto').replaceChildren(Escena.foto(EJ, D.cubos, 280, D.piso, u, false)); const s = u === null ? 0 : nuevasDe(D.cubos.slice(0, -1), u).length, t = ['', 'una sombra nueva', 'dos sombras nuevas', 'tres sombras nuevas'][s];
+    $('cuento').innerHTML = u === null ? '<b>Hay que pintar una uve, una cruz y una ese.</b> En pálido, lo que falta.' : `<b>Cubo ${k}, en el piso ${D.piso + 1}:</b> ${t}. ${fin ? `Y ya están los tres dibujos, con ${k} cubos.` : k === 1 ? 'Mira la casilla marcada en el plano y sus tres sombras en el teatro.' : ''}`;
+    $('bPaso').disabled = fin; $('bOtraVez').disabled = !k;
+  }
+  const verComo = () => { $('como').open = true; pintarEjemplo(); $('como').scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+
   /* ---------- medidas ---------- */
   function medir() {
     const cv = $('escena'), w = cv.parentElement.clientWidth, col = getComputedStyle(document.querySelector('.arriba')).display === 'grid'; if (!w) return;
@@ -608,17 +678,19 @@ const Papelillos = (() => {
   $('escena').addEventListener('pointermove', (v) => { if (v.pointerType !== 'mouse' || fin) return; const q = punto(v), c = q.a !== undefined && e.cabe[num(q.a, q.b, piso)] ? num(q.a, q.b, piso) : null; if (c !== S.foco) { S.foco = c; Escena.mueve(); } });
   $('escena').addEventListener('pointerleave', () => { if (S.foco !== null) { S.foco = null; Escena.mueve(); } });
   addEventListener('keydown', (v) => {
-    if ($('ayuda').open || !P) return; const z = v.key; if ((v.ctrlKey || v.metaKey) && z.toLowerCase() === 'z') { v.preventDefault(); deshacer(); return; } if (v.ctrlKey || v.metaKey || v.altKey || fin) return;
+    if (!P) return; const z = v.key; if ((v.ctrlKey || v.metaKey) && z.toLowerCase() === 'z') { v.preventDefault(); deshacer(); return; } if (v.ctrlKey || v.metaKey || v.altKey || fin) return;
     const f = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[z];
     if (f) { v.preventDefault(); const n = P.n, dentro = $('plano').contains(document.activeElement); if (dentro) { const x = Math.max(0, Math.min(n - 1, cursor % n + f[0])), y = Math.max(0, Math.min(n - 1, Math.floor(cursor / n) + f[1])); cursor = y * n + x; } cel.forEach((b, i) => { b.tabIndex = i === cursor ? 0 : -1; }); cel[cursor].focus({ preventScroll: true }); const c = +cel[cursor].dataset.c; S.foco = e.cabe[c] ? c : null; Escena.mueve(); }
     else if (z === 'PageUp' || z === 'PageDown') { v.preventDefault(); alPiso(piso + (z === 'PageUp' ? 1 : -1)); }
   });
 
   /* ---------- botones ---------- */
-  rot($('bDes'), 'des', 'Deshacer'); rot($('bVac'), 'vac', 'Vaciar'); rot($('bOjo'), 'ojo', 'Ver sombras'); rot($('bPista'), 'pista', 'Pista'); rot($('bAyuda'), 'ayuda'); $('bAyuda').style.setProperty('--f', '#d9c9ff');
+  rot($('bDes'), 'des', 'Deshacer'); rot($('bVac'), 'vac', 'Vaciar'); rot($('bOjo'), 'ojo', 'Ver sombras'); rot($('bPista'), 'pista', 'Pista'); rot($('bAyuda'), 'ayuda', 'Cómo se juega'); document.querySelectorAll('[data-ico]').forEach((i) => rot(i, i.dataset.ico));
   const util = () => { rot($('bSon'), mudo ? 'mudo' : 'son'); $('bSon').setAttribute('aria-label', mudo ? 'Sonido apagado' : 'Sonido encendido'); $('bSon').title = mudo ? 'Sonido: apagado' : 'Sonido: encendido'; $('bSon').style.setProperty('--f', mudo ? '#ffb3b3' : '#c8f7cf'); };
   $('bDes').onclick = deshacer; $('bVac').onclick = vaciar; $('bPista').onclick = pista; $('bOjo').onclick = () => { S.ojo = !S.ojo; Sonido.toque(); pintar(); };
-  $('bSon').onclick = () => { mudo = !mudo; graba('mudo', mudo); Sonido.silencia(mudo); util(); }; $('bAyuda').onclick = () => { $('ayuda').showModal(); $('ayuda').scrollTop = 0; };
+  $('bSon').onclick = () => { mudo = !mudo; graba('mudo', mudo); Sonido.silencia(mudo); util(); }; $('bAyuda').onclick = verComo; $('msg').addEventListener('click', (v) => { if (v.target.closest('[data-como]')) verComo(); });
+  $('bPaso').onclick = () => { const c = ORDEN[D.cubos.length]; Sonido.pon(nuevasDe(D.cubos, c)); D.cubos = [...D.cubos, c]; pintarEjemplo(); }; $('bOtraVez').onclick = () => { D.cubos = []; Sonido.toque(); pintarEjemplo(); };
+  $('como').addEventListener('toggle', pintarEjemplo); $('como').open = !Object.keys(logros).length; $('bJugar').onclick = arriba;
   document.addEventListener('visibilitychange', () => { if (document.hidden) Sonido.para(); });
   const ARCO = ['R', 'N', 'Y', 'V', 'C', 'A', 'P'].map((k) => PIN[k][1]); let nl = 0; $('titulo').innerHTML = 'EL TEATRO DE LAS TRES SOMBRAS'.split(' ').map((p) => '<span aria-hidden="true">' + [...p].map((l) => `<b style="color:${ARCO[nl++ % 7]}">${l}</b>`).join('') + '</span>').join('');
 
